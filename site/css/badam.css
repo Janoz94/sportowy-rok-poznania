@@ -1,0 +1,24 @@
+/* Badam visual identity tokens + accessibility (WCAG AA). Shared by the web page and the carousel. */
+:root {
+  --badam-red: #ED1C24;        /* brand: logo, large graphics (4.38:1 on white – large text/graphics only) */
+  --badam-red-text: #B81C22;   /* red text of any size (6.5:1) */
+  --ink: #001219;              /* primary text (Badam navy) */
+  --ink-2: #3d4a50;            /* secondary text (≥ 7:1) */
+  --ink-3: #5c676c;            /* footnotes, sources (≥ 5.5:1) */
+  --paper: #ffffff;
+  --panel: #F2F4F7;            /* panel background (Badam website) */
+  --sand: #E9D8A6;             /* accent background – only --ink text on it */
+  --grid: #dfe3e8;
+  /* data: a single hue – activities are told apart by labels/panels, not colour (5 categories fail the CVD check) */
+  --data: #0A9396;             /* Badam teal, 3.7:1 on white – graphics */
+  --data-strong: #005F73;      /* petrol – highlight / text on light background (7.1:1) */
+  --data-muted: #c9d3d6;       /* bars outside the highlight */
+  --font: "Open Sans", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.4; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.src { color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="pl"><head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sportowy rok Poznania</title>
+<meta name="author" content="Jan Rutkowski">
+<meta name="description" content="Rowery od maja do września, baseny w wakacje, pływalnie od jesieni do wiosny, łyżwy zimą. Na danych Badam: jak Poznań zmienia sport razem z porami roku.">
+<meta property="og:title" content="Sportowy rok Poznania">
+<meta property="og:description" content="Poznań ćwiczy cały rok. Zmienia tylko dyscyplinę – historia na danych Badam.">
+<meta property="og:image" content="https://janoz94.github.io/sportowy-rok-poznania/img/og-image.png">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/badam.css">
+<style>
+  /* Page: one readable column (story), charts scale with the column, every chart has a caption and a data table. */
+  :root { --on-sand: #001219; --focus: #0A9396; --measure: 680px; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --badam-red-text: #ff8a8e; --ink: #eef2f4; --ink-2: #c3ccd1; --ink-3: #a3aeb3;
+      --paper: #0d1a20; --panel: #16262e; --grid: #29404a;
+      --data: #2BA3A4; --data-strong: #8fd8d9; --data-muted: #3a5059; --focus: #8fd8d9;
+    }
+  }
+  body { background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.6; }
+  .skip { position: absolute; left: 16px; top: -60px; background: var(--paper); color: var(--ink); padding: 10px 16px;
+          border: 2px solid var(--focus); border-radius: 8px; z-index: 10; }
+  .skip:focus { top: 16px; }
+  a { color: var(--data-strong); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .bar { height: 8px; background: var(--badam-red); }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 20px; }
+  header.masthead { padding: 28px 0 8px; display: flex; flex-direction: column; gap: 12px; }
+  .brand { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand img { height: 30px; width: auto; display: block; }
+  .eyebrow, .kicker { font-size: 15px; font-weight: 700; color: var(--badam-red-text); letter-spacing: .02em; margin: 0; }
+  h1 { font-size: clamp(34px, 8vw, 48px); font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+  .intro { font-size: 20px; color: var(--ink-2); margin: 0; }
+  .updated { font-size: 15px; color: var(--ink-3); margin: 0; }
+  .byline { font-size: 16px; color: var(--ink-2); margin: 0; }
+  nav.toc { background: var(--panel); border-radius: 14px; padding: 16px 20px; margin: 18px 0 8px; }
+  nav.toc h2 { font-size: 16px; margin: 0 0 6px; }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2 240px; font-size: 16px; }
+  nav.toc li { break-inside: avoid; }
+  section.story { padding: 40px 0 8px; border-top: 1px solid var(--grid); margin-top: 32px; scroll-margin-top: 16px; }
+  section.story h2 { font-size: clamp(26px, 5.5vw, 34px); font-weight: 800; letter-spacing: -.01em; margin: 6px 0 0; text-wrap: balance; }
+  .photo { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 20px; }
+  .lead { font-size: 20px; color: var(--ink-2); margin: 14px 0 0; }
+  .lead b { color: var(--ink); }
+  .big { font-size: clamp(48px, 12vw, 76px); font-weight: 800; color: var(--data-strong); line-height: 1.05;
+         letter-spacing: -.02em; margin: 18px 0 0; }
+  .big small { font-size: .4em; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+  .note { font-size: 16px; color: var(--ink-3); margin: 12px 0 0; }
+  .pill { display: inline-block; background: var(--sand); color: var(--on-sand); font-weight: 700; padding: 6px 16px;
+          border-radius: 18px; margin: 16px 0 0; }
+  figure.chart { margin: 22px 0 0; }
+  .chart-svg svg { width: 100%; height: auto; display: block; max-width: 600px; }
+  figure.chart figcaption { font-size: 16px; color: var(--ink-2); margin: 8px 0 0; }
+  figure.chart figcaption strong { color: var(--ink); }
+  details { margin: 10px 0 0; font-size: 16px; }
+  summary { cursor: pointer; color: var(--data-strong); font-weight: 600; min-height: 32px; }
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table { border-collapse: collapse; font-size: 15px; min-width: 260px; }
+  caption { text-align: left; font-weight: 600; color: var(--ink-2); padding-bottom: 6px; }
+  th, td { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--grid); text-align: left; }
+  td { font-variant-numeric: tabular-nums; text-align: right; }
+  ul.tiles { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+  ul.tiles li { background: var(--panel); border-radius: 14px; padding: 16px 20px; display: grid;
+                grid-template-columns: minmax(130px, 34%) 1fr; gap: 16px; align-items: center; }
+  .tile-value { font-size: clamp(28px, 6vw, 38px); font-weight: 800; color: var(--data-strong); margin: 0; line-height: 1.1; }
+  .tile-text { margin: 0; }
+  .tile-text .who { display: block; font-size: 14px; font-weight: 700; color: var(--badam-red-text); }
+  .tile-text .sub { display: block; font-size: 15px; color: var(--ink-3); }
+  ol.calendar { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  ol.calendar li { background: var(--panel); border-radius: 10px; padding: 8px 10px; text-align: center; line-height: 1.3; }
+  ol.calendar .month { display: block; font-size: 14px; color: var(--ink-2); }
+  ol.calendar .sport { display: block; font-weight: 700; }
+  ol.calendar li.now { background: var(--sand); color: var(--on-sand); }
+  ol.calendar li.now .month { color: var(--on-sand); }
+  .source { font-size: 14px; color: var(--ink-3); margin: 14px 0 0; }
+  .chart-svg [data-tip] { cursor: default; }
+  .chart-svg [data-tip]:hover { opacity: .78; }
+  .tooltip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--paper);
+             font-size: 15px; line-height: 1.45; padding: 8px 12px; border-radius: 8px; max-width: min(320px, 90vw);
+             box-shadow: 0 4px 14px rgb(0 0 0 / .2); }
+  .tooltip strong { display: block; }
+  .tooltip .basis { display: block; font-size: 13px; opacity: .8; }
+  footer.site { border-top: 1px solid var(--grid); margin-top: 48px; padding: 20px 0 48px; font-size: 15px; color: var(--ink-3); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 480px) { ul.tiles li { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* "One idea per screen" on larger screens: every section starts on a new screen and the page gently snaps to a
+     section start when the reader stops close to it (proximity, not mandatory: long sections are never cut).
+     No snapping or smooth scrolling for readers who prefer reduced motion. */
+  @media (min-width: 900px) and (min-height: 640px) {
+    section.story { min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+                    padding-block: 56px; margin-top: 0; scroll-margin-top: 0; }
+  }
+  @media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+    section.story, header.masthead { scroll-snap-align: start; }
+  }
+  /* reading progress: dots on the right (desktop); the table of contents covers smaller screens */
+  nav.progress { display: none; }
+  @media (min-width: 1100px) {
+    nav.progress { display: block; position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); top: 50%;
+                   transform: translateY(-50%); z-index: 5; }
+    nav.progress .count { display: block; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-3);
+                          margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+    nav.progress ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    nav.progress a { position: relative; display: block; width: 24px; height: 24px; border-radius: 50%; }
+    nav.progress a::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--grid);
+                             transition: background .2s, inset .2s; }
+    nav.progress a:hover::before { background: var(--ink-3); }
+    nav.progress a[aria-current="step"]::before { background: var(--badam-red); inset: 5px; }
+    nav.progress .label { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+                          background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600;
+                          padding: 4px 10px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+    nav.progress a:hover .label, nav.progress a:focus-visible .label { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="bar" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <p class="eyebrow">Dane miejskie · Badam</p>
+      <picture>
+        <source srcset="img/badam_logo_white.png" media="(prefers-color-scheme: dark)">
+        <img src="img/badam_logo_red.png" alt="Badam – Baza Danych Miasta Poznania" width="125" height="30">
+      </picture>
+    </div>
+    <h1>Sportowy rok Poznania</h1>
+    <p class="intro">Poznań ćwiczy cały rok – zmienia tylko dyscyplinę. Rowery od maja do września, baseny w wakacje, pływalnie od jesieni do wiosny, łyżwy zimą.</p>
+    <p class="byline">Opracowanie: <strong>Jan Rutkowski</strong> · <a href="https://github.com/Janoz94">GitHub</a> · <a href="https://www.linkedin.com/in/rutkowski-jan/">LinkedIn</a></p>
+    <p class="updated" id="updated">Dane do: wrzesień 2026 · aktualizacja: 02.12.2026</p>
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Spis treści</h2><ol id="toc"><li><a href="#rowery-maj">Poznań ćwiczy cały rok. Zmienia tylko dyscyplinę.</a></li><li><a href="#aktywnosc-miesiaca">Najlepszy wrzesień na kortach w danych od 2023 r.</a></li><li><a href="#rytm-roku">Sporty w Poznaniu podają sobie pałeczkę</a></li><li><a href="#rowery">W czerwcu 4 razy więcej przejazdów rowerem niż w styczniu</a></li><li><a href="#baseny-letnie">Lipiec i sierpień to prawie cały sezon basenów letnich</a></li><li><a href="#plywalnie">Na pływalniach szczyt przypada w październiku</a></li><li><a href="#nowa-plywalnia">Nowa pływalnia na Grunwaldzie – we wrześniu najwięcej biletów</a></li><li><a href="#lodowiska">Zimą Poznań przesiada się z roweru na łyżwy</a></li><li><a href="#rok-2025">Sportowy Poznań w trzech wielkich liczbach</a></li><li><a href="#pokolenia">Sport w Poznaniu w każdym wieku</a></li><li><a href="#kalendarz">Jaki sport wybierzesz w tym miesiącu?</a></li><li><a href="#dane-i-metoda">Dane i metoda</a></li></ol></nav>
+  </header>
+
+  <nav class="progress" aria-label="Postęp czytania"><span class="count" id="progress-count" aria-hidden="true">1/12</span><ol id="progress"><li><a href="#rowery-maj"><span class="label">1. Poznań ćwiczy cały rok. Zmienia tylko dyscyplinę.</span></a></li><li><a href="#aktywnosc-miesiaca"><span class="label">2. Najlepszy wrzesień na kortach w danych od 2023 r.</span></a></li><li><a href="#rytm-roku"><span class="label">3. Sporty w Poznaniu podają sobie pałeczkę</span></a></li><li><a href="#rowery"><span class="label">4. W czerwcu 4 razy więcej przejazdów rowerem niż w styczniu</span></a></li><li><a href="#baseny-letnie"><span class="label">5. Lipiec i sierpień to prawie cały sezon basenów letnich</span></a></li><li><a href="#plywalnie"><span class="label">6. Na pływalniach szczyt przypada w październiku</span></a></li><li><a href="#nowa-plywalnia"><span class="label">7. Nowa pływalnia na Grunwaldzie – we wrześniu najwięcej biletów</span></a></li><li><a href="#lodowiska"><span class="label">8. Zimą Poznań przesiada się z roweru na łyżwy</span></a></li><li><a href="#rok-2025"><span class="label">9. Sportowy Poznań w trzech wielkich liczbach</span></a></li><li><a href="#pokolenia"><span class="label">10. Sport w Poznaniu w każdym wieku</span></a></li><li><a href="#kalendarz"><span class="label">11. Jaki sport wybierzesz w tym miesiącu?</span></a></li><li><a href="#dane-i-metoda"><span class="label">12. Dane i metoda</span></a></li></ol></nav>
+  <main id="tresc"><section class="story" id="rowery-maj" aria-labelledby="rowery-maj-tytul"><img class="photo" src="img/photos/rower.jpg" alt="" loading="lazy"><p class="kicker">Sportowy rok Poznania</p><h2 id="rowery-maj-tytul">Poznań ćwiczy cały rok. Zmienia tylko dyscyplinę.</h2><p class="big">1&nbsp;393&nbsp;542</p><p class="lead"><b>przejazdy rowerem w maju 2026</b> – najlepszy miesiąc od początku roku.</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="aktywnosc-miesiaca" aria-labelledby="aktywnosc-miesiaca-tytul"><p class="kicker">Aktywność miesiąca · wrzesień 2026</p><h2 id="aktywnosc-miesiaca-tytul">Najlepszy wrzesień na kortach w danych od 2023 r.</h2><p class="big">2&nbsp;608<small> godzin</small></p><p class="lead">Korty tenisowe (udostępnione godziny). To o <b>26,5% więcej</b> niż we wrześniu 2025 (2&nbsp;062&nbsp;godziny).</p><figure class="chart"><div class="chart-svg"><svg viewBox="0 0 560 264" width="560" height="264" role="img" aria-label="Korty tenisowe: wrzesień w kolejnych latach"><text x="0" y="19.95" font-size="18.900000000000002" fill="var(--ink)">2023</text><rect x="0" y="26.25" width="267.5887248322148" height="23.759999999999998" rx="6" fill="var(--data)" data-tip="Wrzesień 2023 · korty tenisowe
+1&nbsp;731&nbsp;godzin (udostępnione)"><title>Wrzesień 2023 · korty tenisowe
+1&nbsp;731&nbsp;godzin (udostępnione)</title></rect><text x="283.5887248322148" y="45.257999999999996" font-size="21" font-weight="700" fill="var(--ink)">1&nbsp;731</text><text x="0" y="85.95" font-size="18.900000000000002" fill="var(--ink)">2024</text><rect x="0" y="92.25" width="274.93369127516775" height="23.759999999999998" rx="6" fill="var(--data)" data-tip="Wrzesień 2024 · korty tenisowe
+1&nbsp;778&nbsp;godzin (udostępnione)"><title>Wrzesień 2024 · korty tenisowe
+1&nbsp;778&nbsp;godzin (udostępnione)</title></rect><text x="290.93369127516775" y="111.258" font-size="21" font-weight="700" fill="var(--ink)">1&nbsp;778</text><text x="0" y="151.95" font-size="18.900000000000002" fill="var(--ink)">2025</text><rect x="0" y="158.25" width="318.77154362416104" height="23.759999999999998" rx="6" fill="var(--data)" data-tip="Wrzesień 2025 · korty tenisowe
+2&nbsp;062&nbsp;godziny (udostępnione)"><title>Wrzesień 2025 · korty tenisowe
+2&nbsp;062&nbsp;godziny (udostępnione)</title></rect><text x="334.77154362416104" y="177.258" font-size="21" font-weight="700" fill="var(--ink)">2&nbsp;062</text><text x="0" y="217.95" font-size="18.900000000000002" fill="var(--ink)" font-weight="700">2026</text><rect x="0" y="224.25" width="403.2" height="23.759999999999998" rx="6" fill="var(--data-strong)" data-tip="Wrzesień 2026 · korty tenisowe
+2&nbsp;608&nbsp;godzin (udostępnione)"><title>Wrzesień 2026 · korty tenisowe
+2&nbsp;608&nbsp;godzin (udostępnione)</title></rect><text x="419.2" y="243.258" font-size="21" font-weight="700" fill="var(--ink)">2&nbsp;608</text></svg></div><figcaption>Wrzesień w kolejnych latach</figcaption><details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Korty tenisowe – wrzesień w kolejnych latach"><table><caption>Korty tenisowe – wrzesień w kolejnych latach</caption>
+    <thead><tr><th scope="col">Rok</th><th scope="col">Godzin</th></tr></thead>
+    <tbody><tr><th scope="row">2023</th><td>1&nbsp;730,5</td></tr><tr><th scope="row">2024</th><td>1&nbsp;778</td></tr><tr><th scope="row">2025</th><td>2&nbsp;061,5</td></tr><tr><th scope="row">2026</th><td>2&nbsp;607,5</td></tr></tbody>
+  </table></div></details></figure><p class="pill">Najwięcej: Korty Rataje – 2&nbsp;410&nbsp;godzin</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="rytm-roku" aria-labelledby="rytm-roku-tytul"><p class="kicker">Rytm roku</p><h2 id="rytm-roku-tytul">Sporty w Poznaniu podają sobie pałeczkę</h2><p class="note">Jaka część rocznego ruchu przypada na każdy miesiąc (śr. 2023–2025, wspólna skala).</p><figure class="chart"><figcaption><strong>Rowery</strong> – szczyt w czerwcu i lipcu</figcaption><div class="chart-svg"><svg viewBox="0 0 560 170" width="560" height="170" role="img" aria-label="Rowery: udział miesięcy w rocznym ruchu"><path fill="var(--data-muted)" data-tip="Styczeń · rowery
+3,3% rocznych przejazdów
+Typowy styczeń: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M9.52,140.25V136.11767777777777Q9.52,131.98535555555554 13.652322222222221,131.98535555555554H40.34767777777778Q44.480000000000004,131.98535555555554 44.480000000000004,136.11767777777777V140.25Z"><title>Styczeń · rowery
+3,3% rocznych przejazdów
+Typowy styczeń: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="27" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sty</text><path fill="var(--data-muted)" data-tip="Luty · rowery
+3,4% rocznych przejazdów
+Typowy luty: ok. 279,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M55.519999999999996,140.25V136.0187Q55.519999999999996,131.7874 59.75129999999999,131.7874H86.24869999999999Q90.47999999999999,131.7874 90.47999999999999,136.0187V140.25Z"><title>Luty · rowery
+3,4% rocznych przejazdów
+Typowy luty: ok. 279,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="73" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lut</text><path fill="var(--data-muted)" data-tip="Marzec · rowery
+6,2% rocznych przejazdów
+Typowy marzec: ok. 509,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M101.52,140.25V130.83421111111113Q101.52,124.83421111111112 107.52,124.83421111111112H130.48Q136.48,124.83421111111112 136.48,130.83421111111113V140.25Z"><title>Marzec · rowery
+6,2% rocznych przejazdów
+Typowy marzec: ok. 509,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="119" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">mar</text><path fill="var(--data-muted)" data-tip="Kwiecień · rowery
+8,9% rocznych przejazdów
+Typowy kwiecień: ok. 727,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M147.52,140.25V124.2027Q147.52,118.2027 153.52,118.2027H176.48000000000002Q182.48000000000002,118.2027 182.48000000000002,124.2027V140.25Z"><title>Kwiecień · rowery
+8,9% rocznych przejazdów
+Typowy kwiecień: ok. 727,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="165" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">kwi</text><path fill="var(--data-muted)" data-tip="Maj · rowery
+12,6% rocznych przejazdów
+Typowy maj: ok. 1,03&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M193.52,140.25V115.04725555555555Q193.52,109.04725555555555 199.52,109.04725555555555H222.48000000000002Q228.48000000000002,109.04725555555555 228.48000000000002,115.04725555555555V140.25Z"><title>Maj · rowery
+12,6% rocznych przejazdów
+Typowy maj: ok. 1,03&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="211" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">maj</text><path fill="var(--data)" data-tip="Czerwiec · rowery
+13,3% rocznych przejazdów
+Typowy czerwiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M239.52,140.25V113.41412222222223Q239.52,107.41412222222223 245.52,107.41412222222223H268.48Q274.48,107.41412222222223 274.48,113.41412222222223V140.25Z"><title>Czerwiec · rowery
+13,3% rocznych przejazdów
+Typowy czerwiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="257" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">cze</text><text x="257" y="99.76412222222223" text-anchor="middle" font-size="17.85" font-weight="700" fill="var(--ink)">13,3%</text><path fill="var(--data)" data-tip="Lipiec · rowery
+13,2% rocznych przejazdów
+Typowy lipiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M285.52,140.25V113.61207777777778Q285.52,107.61207777777778 291.52,107.61207777777778H314.47999999999996Q320.47999999999996,107.61207777777778 320.47999999999996,113.61207777777778V140.25Z"><title>Lipiec · rowery
+13,2% rocznych przejazdów
+Typowy lipiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="303" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">lip</text><path fill="var(--data-muted)" data-tip="Sierpień · rowery
+12,3% rocznych przejazdów
+Typowy sierpień: ok. 1,00&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M331.52,140.25V115.91331111111111Q331.52,109.91331111111111 337.52,109.91331111111111H360.47999999999996Q366.47999999999996,109.91331111111111 366.47999999999996,115.91331111111111V140.25Z"><title>Sierpień · rowery
+12,3% rocznych przejazdów
+Typowy sierpień: ok. 1,00&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="349" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sie</text><path fill="var(--data-muted)" data-tip="Wrzesień · rowery
+11,7% rocznych przejazdów
+Typowy wrzesień: ok. 951,3&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M377.52,140.25V117.42272222222222Q377.52,111.42272222222222 383.52,111.42272222222222H406.47999999999996Q412.47999999999996,111.42272222222222 412.47999999999996,117.42272222222222V140.25Z"><title>Wrzesień · rowery
+11,7% rocznych przejazdów
+Typowy wrzesień: ok. 951,3&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="395" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">wrz</text><path fill="var(--data-muted)" data-tip="Październik · rowery
+7,1% rocznych przejazdów
+Typowy październik: ok. 576,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M423.52,140.25V128.78042222222223Q423.52,122.78042222222223 429.52,122.78042222222223H452.47999999999996Q458.47999999999996,122.78042222222223 458.47999999999996,128.78042222222223V140.25Z"><title>Październik · rowery
+7,1% rocznych przejazdów
+Typowy październik: ok. 576,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="441" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">paź</text><path fill="var(--data-muted)" data-tip="Listopad · rowery
+4,7% rocznych przejazdów
+Typowy listopad: ok. 385,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M469.52,140.25V134.41031111111113Q469.52,128.57062222222223 475.35968888888885,128.57062222222223H498.6403111111111Q504.47999999999996,128.57062222222223 504.47999999999996,134.41031111111113V140.25Z"><title>Listopad · rowery
+4,7% rocznych przejazdów
+Typowy listopad: ok. 385,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="487" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lis</text><path fill="var(--data-muted)" data-tip="Grudzień · rowery
+3,3% rocznych przejazdów
+Typowy grudzień: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M515.52,140.25V136.11767777777777Q515.52,131.98535555555554 519.6523222222222,131.98535555555554H546.3476777777778Q550.48,131.98535555555554 550.48,136.11767777777777V140.25Z"><title>Grudzień · rowery
+3,3% rocznych przejazdów
+Typowy grudzień: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="533" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">gru</text><line x1="0" x2="560" y1="140.25" y2="140.25" stroke="var(--ink-3)" stroke-width="2"></line></svg></div></figure><figure class="chart"><figcaption><strong>Baseny letnie</strong> – lipiec + sierpień = 86% sezonu</figcaption><div class="chart-svg"><svg viewBox="0 0 560 170" width="560" height="170" role="img" aria-label="Baseny letnie: udział miesięcy w rocznym ruchu"><text x="27" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sty</text><text x="73" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lut</text><text x="119" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">mar</text><text x="165" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">kwi</text><text x="211" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">maj</text><path fill="var(--data-muted)" data-tip="Czerwiec · baseny letnie
+13,3% biletów sezonu
+Typowy czerwiec: ok. 9&nbsp;704&nbsp;bilety
+(średnia z lat 2023–2025)" d="M239.52,140.25V113.2409111111111Q239.52,107.2409111111111 245.52,107.2409111111111H268.48Q274.48,107.2409111111111 274.48,113.2409111111111V140.25Z"><title>Czerwiec · baseny letnie
+13,3% biletów sezonu
+Typowy czerwiec: ok. 9&nbsp;704&nbsp;bilety
+(średnia z lat 2023–2025)</title></path><text x="257" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">cze</text><path fill="var(--data)" data-tip="Lipiec · baseny letnie
+43,5% biletów sezonu
+Typowy lipiec: ok. 31,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M285.52,140.25V38.636411111111116Q285.52,32.636411111111116 291.52,32.636411111111116H314.47999999999996Q320.47999999999996,32.636411111111116 320.47999999999996,38.636411111111116V140.25Z"><title>Lipiec · baseny letnie
+43,5% biletów sezonu
+Typowy lipiec: ok. 31,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="303" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">lip</text><text x="303" y="24.986411111111117" text-anchor="middle" font-size="17.85" font-weight="700" fill="var(--ink)">43,5%</text><path fill="var(--data)" data-tip="Sierpień · baseny letnie
+42,8% biletów sezonu
+Typowy sierpień: ok. 31,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M331.52,140.25V40.2448Q331.52,34.2448 337.52,34.2448H360.47999999999996Q366.47999999999996,34.2448 366.47999999999996,40.2448V140.25Z"><title>Sierpień · baseny letnie
+42,8% biletów sezonu
+Typowy sierpień: ok. 31,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="349" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">sie</text><path fill="var(--data-muted)" data-tip="Wrzesień · baseny letnie
+0,3% biletów sezonu
+Typowy wrzesień: ok. 234&nbsp;bilety
+(średnia z lat 2023–2025)" d="M377.52,140.25V138.75Q377.52,137.25 379.02,137.25H410.97999999999996Q412.47999999999996,137.25 412.47999999999996,138.75V140.25Z"><title>Wrzesień · baseny letnie
+0,3% biletów sezonu
+Typowy wrzesień: ok. 234&nbsp;bilety
+(średnia z lat 2023–2025)</title></path><text x="395" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">wrz</text><text x="441" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">paź</text><text x="487" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lis</text><text x="533" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">gru</text><line x1="0" x2="560" y1="140.25" y2="140.25" stroke="var(--ink-3)" stroke-width="2"></line></svg></div></figure><figure class="chart"><figcaption><strong>Pływalnie kryte</strong> – szczyt w październiku</figcaption><div class="chart-svg"><svg viewBox="0 0 560 170" width="560" height="170" role="img" aria-label="Pływalnie kryte: udział miesięcy w rocznym ruchu"><path fill="var(--data-muted)" data-tip="Styczeń · pływalnie kryte
+9,4% rocznej liczby biletów
+Typowy styczeń: ok. 59,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M9.52,140.25V122.96547777777778Q9.52,116.96547777777778 15.52,116.96547777777778H38.480000000000004Q44.480000000000004,116.96547777777778 44.480000000000004,122.96547777777778V140.25Z"><title>Styczeń · pływalnie kryte
+9,4% rocznej liczby biletów
+Typowy styczeń: ok. 59,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="27" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sty</text><path fill="var(--data-muted)" data-tip="Luty · pływalnie kryte
+8,8% rocznej liczby biletów
+Typowy luty: ok. 55,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M55.519999999999996,140.25V124.45014444444445Q55.519999999999996,118.45014444444445 61.519999999999996,118.45014444444445H84.47999999999999Q90.47999999999999,118.45014444444445 90.47999999999999,124.45014444444445V140.25Z"><title>Luty · pływalnie kryte
+8,8% rocznej liczby biletów
+Typowy luty: ok. 55,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="73" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lut</text><path fill="var(--data-muted)" data-tip="Marzec · pływalnie kryte
+10,9% rocznej liczby biletów
+Typowy marzec: ok. 68,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M101.52,140.25V119.32804444444444Q101.52,113.32804444444444 107.52,113.32804444444444H130.48Q136.48,113.32804444444444 136.48,119.32804444444444V140.25Z"><title>Marzec · pływalnie kryte
+10,9% rocznej liczby biletów
+Typowy marzec: ok. 68,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="119" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">mar</text><path fill="var(--data-muted)" data-tip="Kwiecień · pływalnie kryte
+9,7% rocznej liczby biletów
+Typowy kwiecień: ok. 60,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M147.52,140.25V122.34686666666667Q147.52,116.34686666666667 153.52,116.34686666666667H176.48000000000002Q182.48000000000002,116.34686666666667 182.48000000000002,122.34686666666667V140.25Z"><title>Kwiecień · pływalnie kryte
+9,7% rocznej liczby biletów
+Typowy kwiecień: ok. 60,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="165" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">kwi</text><path fill="var(--data-muted)" data-tip="Maj · pływalnie kryte
+9,5% rocznej liczby biletów
+Typowy maj: ok. 59,8&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M193.52,140.25V122.76752222222223Q193.52,116.76752222222223 199.52,116.76752222222223H222.48000000000002Q228.48000000000002,116.76752222222223 228.48000000000002,122.76752222222223V140.25Z"><title>Maj · pływalnie kryte
+9,5% rocznej liczby biletów
+Typowy maj: ok. 59,8&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="211" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">maj</text><path fill="var(--data-muted)" data-tip="Czerwiec · pływalnie kryte
+6,7% rocznej liczby biletów
+Typowy czerwiec: ok. 42,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M239.52,140.25V129.74545555555557Q239.52,123.74545555555555 245.52,123.74545555555555H268.48Q274.48,123.74545555555555 274.48,129.74545555555557V140.25Z"><title>Czerwiec · pływalnie kryte
+6,7% rocznej liczby biletów
+Typowy czerwiec: ok. 42,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="257" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">cze</text><path fill="var(--data-muted)" data-tip="Lipiec · pływalnie kryte
+2,1% rocznej liczby biletów
+Typowy lipiec: ok. 13,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M285.52,140.25V137.68895Q285.52,135.1279 288.08105,135.1279H317.91894999999994Q320.47999999999996,135.1279 320.47999999999996,137.68895V140.25Z"><title>Lipiec · pływalnie kryte
+2,1% rocznej liczby biletów
+Typowy lipiec: ok. 13,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="303" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lip</text><path fill="var(--data-muted)" data-tip="Sierpień · pływalnie kryte
+3,5% rocznej liczby biletów
+Typowy sierpień: ok. 22,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M331.52,140.25V135.91972222222222Q331.52,131.58944444444444 335.85027777777776,131.58944444444444H362.1497222222222Q366.47999999999996,131.58944444444444 366.47999999999996,135.91972222222222V140.25Z"><title>Sierpień · pływalnie kryte
+3,5% rocznej liczby biletów
+Typowy sierpień: ok. 22,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="349" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sie</text><path fill="var(--data-muted)" data-tip="Wrzesień · pływalnie kryte
+8,1% rocznej liczby biletów
+Typowy wrzesień: ok. 51,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M377.52,140.25V126.18225555555556Q377.52,120.18225555555556 383.52,120.18225555555556H406.47999999999996Q412.47999999999996,120.18225555555556 412.47999999999996,126.18225555555556V140.25Z"><title>Wrzesień · pływalnie kryte
+8,1% rocznej liczby biletów
+Typowy wrzesień: ok. 51,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="395" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">wrz</text><path fill="var(--data)" data-tip="Październik · pływalnie kryte
+12,1% rocznej liczby biletów
+Typowy październik: ok. 76,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M423.52,140.25V116.35871111111112Q423.52,110.35871111111112 429.52,110.35871111111112H452.47999999999996Q458.47999999999996,110.35871111111112 458.47999999999996,116.35871111111112V140.25Z"><title>Październik · pływalnie kryte
+12,1% rocznej liczby biletów
+Typowy październik: ok. 76,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="441" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">paź</text><text x="441" y="102.70871111111111" text-anchor="middle" font-size="17.85" font-weight="700" fill="var(--ink)">12,1%</text><path fill="var(--data-muted)" data-tip="Listopad · pływalnie kryte
+10,8% rocznej liczby biletów
+Typowy listopad: ok. 67,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M469.52,140.25V119.62497777777779Q469.52,113.62497777777779 475.52,113.62497777777779H498.47999999999996Q504.47999999999996,113.62497777777779 504.47999999999996,119.62497777777779V140.25Z"><title>Listopad · pływalnie kryte
+10,8% rocznej liczby biletów
+Typowy listopad: ok. 67,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="487" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lis</text><path fill="var(--data-muted)" data-tip="Grudzień · pływalnie kryte
+8,6% rocznej liczby biletów
+Typowy grudzień: ok. 54,0&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M515.52,140.25V125.0935Q515.52,119.0935 521.52,119.0935H544.48Q550.48,119.0935 550.48,125.0935V140.25Z"><title>Grudzień · pływalnie kryte
+8,6% rocznej liczby biletów
+Typowy grudzień: ok. 54,0&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="533" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">gru</text><line x1="0" x2="560" y1="140.25" y2="140.25" stroke="var(--ink-3)" stroke-width="2"></line></svg></div></figure><figure class="chart"><figcaption><strong>Lodowiska</strong> – grudzień + styczeń = 51% sezonu</figcaption><div class="chart-svg"><svg viewBox="0 0 560 170" width="560" height="170" role="img" aria-label="Lodowiska: udział miesięcy w rocznym ruchu"><path fill="var(--data)" data-tip="Styczeń · lodowiska
+27,4% rocznej liczby biletów
+Typowy styczeń: ok. 21,5&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M9.52,140.25V78.42547777777777Q9.52,72.42547777777777 15.52,72.42547777777777H38.480000000000004Q44.480000000000004,72.42547777777777 44.480000000000004,78.42547777777777V140.25Z"><title>Styczeń · lodowiska
+27,4% rocznej liczby biletów
+Typowy styczeń: ok. 21,5&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="27" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">sty</text><text x="27" y="64.77547777777777" text-anchor="middle" font-size="17.85" font-weight="700" fill="var(--ink)">27,4%</text><path fill="var(--data-muted)" data-tip="Luty · lodowiska
+20,8% rocznej liczby biletów
+Typowy luty: ok. 16,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M55.519999999999996,140.25V94.70732222222223Q55.519999999999996,88.70732222222223 61.519999999999996,88.70732222222223H84.47999999999999Q90.47999999999999,88.70732222222223 90.47999999999999,94.70732222222223V140.25Z"><title>Luty · lodowiska
+20,8% rocznej liczby biletów
+Typowy luty: ok. 16,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="73" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lut</text><path fill="var(--data-muted)" data-tip="Marzec · lodowiska
+6,4% rocznej liczby biletów
+Typowy marzec: ok. 4&nbsp;997&nbsp;biletów
+(średnia z lat 2023–2025)" d="M101.52,140.25V130.51253333333335Q101.52,124.51253333333334 107.52,124.51253333333334H130.48Q136.48,124.51253333333334 136.48,130.51253333333335V140.25Z"><title>Marzec · lodowiska
+6,4% rocznej liczby biletów
+Typowy marzec: ok. 4&nbsp;997&nbsp;biletów
+(średnia z lat 2023–2025)</title></path><text x="119" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">mar</text><path fill="var(--data-muted)" data-tip="Kwiecień · lodowiska
+0,7% rocznej liczby biletów
+Typowy kwiecień: ok. 581&nbsp;biletów
+(średnia z lat 2023–2025)" d="M147.52,140.25V138.75Q147.52,137.25 149.02,137.25H180.98000000000002Q182.48000000000002,137.25 182.48000000000002,138.75V140.25Z"><title>Kwiecień · lodowiska
+0,7% rocznej liczby biletów
+Typowy kwiecień: ok. 581&nbsp;biletów
+(średnia z lat 2023–2025)</title></path><text x="165" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">kwi</text><path fill="var(--data-muted)" data-tip="Maj · lodowiska
+0,0% rocznej liczby biletów
+Typowy maj: ok. 10&nbsp;biletów
+(średnia z lat 2023–2025)" d="M193.52,140.25V138.75Q193.52,137.25 195.02,137.25H226.98000000000002Q228.48000000000002,137.25 228.48000000000002,138.75V140.25Z"><title>Maj · lodowiska
+0,0% rocznej liczby biletów
+Typowy maj: ok. 10&nbsp;biletów
+(średnia z lat 2023–2025)</title></path><text x="211" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">maj</text><text x="257" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">cze</text><path fill="var(--data-muted)" data-tip="Lipiec · lodowiska
+0,3% rocznej liczby biletów
+Typowy lipiec: ok. 262&nbsp;bilety
+(średnia z lat 2023–2025)" d="M285.52,140.25V138.75Q285.52,137.25 287.02,137.25H318.97999999999996Q320.47999999999996,137.25 320.47999999999996,138.75V140.25Z"><title>Lipiec · lodowiska
+0,3% rocznej liczby biletów
+Typowy lipiec: ok. 262&nbsp;bilety
+(średnia z lat 2023–2025)</title></path><text x="303" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lip</text><path fill="var(--data-muted)" data-tip="Sierpień · lodowiska
+0,5% rocznej liczby biletów
+Typowy sierpień: ok. 363&nbsp;bilety
+(średnia z lat 2023–2025)" d="M331.52,140.25V138.75Q331.52,137.25 333.02,137.25H364.97999999999996Q366.47999999999996,137.25 366.47999999999996,138.75V140.25Z"><title>Sierpień · lodowiska
+0,5% rocznej liczby biletów
+Typowy sierpień: ok. 363&nbsp;bilety
+(średnia z lat 2023–2025)</title></path><text x="349" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sie</text><path fill="var(--data-muted)" data-tip="Wrzesień · lodowiska
+0,7% rocznej liczby biletów
+Typowy wrzesień: ok. 570&nbsp;biletów
+(średnia z lat 2023–2025)" d="M377.52,140.25V138.75Q377.52,137.25 379.02,137.25H410.97999999999996Q412.47999999999996,137.25 412.47999999999996,138.75V140.25Z"><title>Wrzesień · lodowiska
+0,7% rocznej liczby biletów
+Typowy wrzesień: ok. 570&nbsp;biletów
+(średnia z lat 2023–2025)</title></path><text x="395" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">wrz</text><path fill="var(--data-muted)" data-tip="Październik · lodowiska
+4,3% rocznej liczby biletów
+Typowy październik: ok. 3&nbsp;417&nbsp;biletów
+(średnia z lat 2023–2025)" d="M423.52,140.25V134.86808333333332Q423.52,129.48616666666666 428.90191666666664,129.48616666666666H453.0980833333333Q458.47999999999996,129.48616666666666 458.47999999999996,134.86808333333332V140.25Z"><title>Październik · lodowiska
+4,3% rocznej liczby biletów
+Typowy październik: ok. 3&nbsp;417&nbsp;biletów
+(średnia z lat 2023–2025)</title></path><text x="441" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">paź</text><path fill="var(--data-muted)" data-tip="Listopad · lodowiska
+14,8% rocznej liczby biletów
+Typowy listopad: ok. 11,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M469.52,140.25V109.70245555555556Q469.52,103.70245555555556 475.52,103.70245555555556H498.47999999999996Q504.47999999999996,103.70245555555556 504.47999999999996,109.70245555555556V140.25Z"><title>Listopad · lodowiska
+14,8% rocznej liczby biletów
+Typowy listopad: ok. 11,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="487" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lis</text><path fill="var(--data)" data-tip="Grudzień · lodowiska
+24,0% rocznej liczby biletów
+Typowy grudzień: ok. 18,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M515.52,140.25V86.83858888888889Q515.52,80.83858888888889 521.52,80.83858888888889H544.48Q550.48,80.83858888888889 550.48,86.83858888888889V140.25Z"><title>Grudzień · lodowiska
+24,0% rocznej liczby biletów
+Typowy grudzień: ok. 18,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="533" y="162.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">gru</text><line x1="0" x2="560" y1="140.25" y2="140.25" stroke="var(--ink-3)" stroke-width="2"></line></svg></div></figure><details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Rytm roku czterech sportów – udział miesiąca w rocznym ruchu (średnia 2023–2025)"><table><caption>Rytm roku czterech sportów – udział miesiąca w rocznym ruchu (średnia 2023–2025)</caption>
+    <thead><tr><th scope="col">Miesiąc</th><th scope="col">Rowery</th><th scope="col">Baseny letnie</th><th scope="col">Pływalnie kryte</th><th scope="col">Lodowiska</th></tr></thead>
+    <tbody><tr><th scope="row">styczeń</th><td>3,3%</td><td>0,0%</td><td>9,4%</td><td>27,4%</td></tr><tr><th scope="row">luty</th><td>3,4%</td><td>0,0%</td><td>8,8%</td><td>20,8%</td></tr><tr><th scope="row">marzec</th><td>6,2%</td><td>0,0%</td><td>10,9%</td><td>6,4%</td></tr><tr><th scope="row">kwiecień</th><td>8,9%</td><td>0,0%</td><td>9,7%</td><td>0,7%</td></tr><tr><th scope="row">maj</th><td>12,6%</td><td>0,0%</td><td>9,5%</td><td>0,0%</td></tr><tr><th scope="row">czerwiec</th><td>13,3%</td><td>13,3%</td><td>6,7%</td><td>0,0%</td></tr><tr><th scope="row">lipiec</th><td>13,2%</td><td>43,5%</td><td>2,1%</td><td>0,3%</td></tr><tr><th scope="row">sierpień</th><td>12,3%</td><td>42,8%</td><td>3,5%</td><td>0,5%</td></tr><tr><th scope="row">wrzesień</th><td>11,7%</td><td>0,3%</td><td>8,1%</td><td>0,7%</td></tr><tr><th scope="row">październik</th><td>7,1%</td><td>0,0%</td><td>12,1%</td><td>4,3%</td></tr><tr><th scope="row">listopad</th><td>4,7%</td><td>0,0%</td><td>10,8%</td><td>14,8%</td></tr><tr><th scope="row">grudzień</th><td>3,3%</td><td>0,0%</td><td>8,6%</td><td>24,0%</td></tr></tbody>
+  </table></div></details><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="rowery" aria-labelledby="rowery-tytul"><p class="kicker">Rowery</p><h2 id="rowery-tytul">W czerwcu 4 razy więcej przejazdów rowerem niż w styczniu</h2><p class="lead">Udział miesiąca w rocznym ruchu na licznikach (śr. 2023–2025).</p><figure class="chart"><div class="chart-svg"><svg viewBox="0 0 560 280" width="560" height="280" role="img" aria-label="Udział miesięcy w rocznym ruchu rowerowym"><path fill="var(--ink-2)" data-tip="Styczeń · rowery
+3,3% rocznych przejazdów
+Typowy styczeń: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M9.52,250.25V203.44221428571427Q9.52,197.44221428571427 15.52,197.44221428571427H38.480000000000004Q44.480000000000004,197.44221428571427 44.480000000000004,203.44221428571427V250.25Z"><title>Styczeń · rowery
+3,3% rocznych przejazdów
+Typowy styczeń: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="27" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">sty</text><text x="27" y="189.79221428571427" text-anchor="middle" font-size="17.85" font-weight="700" fill="var(--ink)">3,3%</text><path fill="var(--data-muted)" data-tip="Luty · rowery
+3,4% rocznych przejazdów
+Typowy luty: ok. 279,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M55.519999999999996,250.25V202.17735714285715Q55.519999999999996,196.17735714285715 61.519999999999996,196.17735714285715H84.47999999999999Q90.47999999999999,196.17735714285715 90.47999999999999,202.17735714285715V250.25Z"><title>Luty · rowery
+3,4% rocznych przejazdów
+Typowy luty: ok. 279,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="73" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lut</text><path fill="var(--data-muted)" data-tip="Marzec · rowery
+6,2% rocznych przejazdów
+Typowy marzec: ok. 509,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M101.52,250.25V157.74925000000002Q101.52,151.74925000000002 107.52,151.74925000000002H130.48Q136.48,151.74925000000002 136.48,157.74925000000002V250.25Z"><title>Marzec · rowery
+6,2% rocznych przejazdów
+Typowy marzec: ok. 509,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="119" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">mar</text><path fill="var(--data-muted)" data-tip="Kwiecień · rowery
+8,9% rocznych przejazdów
+Typowy kwiecień: ok. 727,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M147.52,250.25V115.37653571428572Q147.52,109.37653571428572 153.52,109.37653571428572H176.48000000000002Q182.48000000000002,109.37653571428572 182.48000000000002,115.37653571428572V250.25Z"><title>Kwiecień · rowery
+8,9% rocznych przejazdów
+Typowy kwiecień: ok. 727,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="165" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">kwi</text><path fill="var(--data-muted)" data-tip="Maj · rowery
+12,6% rocznych przejazdów
+Typowy maj: ok. 1,03&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M193.52,250.25V56.87689285714288Q193.52,50.87689285714288 199.52,50.87689285714288H222.48000000000002Q228.48000000000002,50.87689285714288 228.48000000000002,56.87689285714288V250.25Z"><title>Maj · rowery
+12,6% rocznych przejazdów
+Typowy maj: ok. 1,03&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="211" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">maj</text><path fill="var(--data-strong)" data-tip="Czerwiec · rowery
+13,3% rocznych przejazdów
+Typowy czerwiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M239.52,250.25V46.441821428571444Q239.52,40.441821428571444 245.52,40.441821428571444H268.48Q274.48,40.441821428571444 274.48,46.441821428571444V250.25Z"><title>Czerwiec · rowery
+13,3% rocznych przejazdów
+Typowy czerwiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="257" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">cze</text><text x="257" y="32.791821428571446" text-anchor="middle" font-size="17.85" font-weight="700" fill="var(--ink)">13,3%</text><path fill="var(--data-muted)" data-tip="Lipiec · rowery
+13,2% rocznych przejazdów
+Typowy lipiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M285.52,250.25V47.7066785714286Q285.52,41.7066785714286 291.52,41.7066785714286H314.47999999999996Q320.47999999999996,41.7066785714286 320.47999999999996,47.7066785714286V250.25Z"><title>Lipiec · rowery
+13,2% rocznych przejazdów
+Typowy lipiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="303" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lip</text><path fill="var(--data-muted)" data-tip="Sierpień · rowery
+12,3% rocznych przejazdów
+Typowy sierpień: ok. 1,00&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M331.52,250.25V62.410642857142875Q331.52,56.410642857142875 337.52,56.410642857142875H360.47999999999996Q366.47999999999996,56.410642857142875 366.47999999999996,62.410642857142875V250.25Z"><title>Sierpień · rowery
+12,3% rocznych przejazdów
+Typowy sierpień: ok. 1,00&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="349" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sie</text><path fill="var(--data-muted)" data-tip="Wrzesień · rowery
+11,7% rocznych przejazdów
+Typowy wrzesień: ok. 951,3&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M377.52,250.25V72.05517857142857Q377.52,66.05517857142857 383.52,66.05517857142857H406.47999999999996Q412.47999999999996,66.05517857142857 412.47999999999996,72.05517857142857V250.25Z"><title>Wrzesień · rowery
+11,7% rocznych przejazdów
+Typowy wrzesień: ok. 951,3&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="395" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">wrz</text><path fill="var(--data-muted)" data-tip="Październik · rowery
+7,1% rocznych przejazdów
+Typowy październik: ok. 576,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M423.52,250.25V144.62635714285716Q423.52,138.62635714285716 429.52,138.62635714285716H452.47999999999996Q458.47999999999996,138.62635714285716 458.47999999999996,144.62635714285716V250.25Z"><title>Październik · rowery
+7,1% rocznych przejazdów
+Typowy październik: ok. 576,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="441" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">paź</text><path fill="var(--data-muted)" data-tip="Listopad · rowery
+4,7% rocznych przejazdów
+Typowy listopad: ok. 385,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M469.52,250.25V181.62342857142858Q469.52,175.62342857142858 475.52,175.62342857142858H498.47999999999996Q504.47999999999996,175.62342857142858 504.47999999999996,181.62342857142858V250.25Z"><title>Listopad · rowery
+4,7% rocznych przejazdów
+Typowy listopad: ok. 385,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="487" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lis</text><path fill="var(--data-muted)" data-tip="Grudzień · rowery
+3,3% rocznych przejazdów
+Typowy grudzień: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)" d="M515.52,250.25V203.44221428571427Q515.52,197.44221428571427 521.52,197.44221428571427H544.48Q550.48,197.44221428571427 550.48,203.44221428571427V250.25Z"><title>Grudzień · rowery
+3,3% rocznych przejazdów
+Typowy grudzień: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></path><text x="533" y="272.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">gru</text><line x1="0" x2="560" y1="250.25" y2="250.25" stroke="var(--ink-3)" stroke-width="2"></line></svg></div><figcaption>Udział miesięcy w rocznym ruchu rowerowym</figcaption><details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Rowery – udział miesiąca w rocznym ruchu (średnia 2023–2025, 31 stałych liczników)"><table><caption>Rowery – udział miesiąca w rocznym ruchu (średnia 2023–2025, 31 stałych liczników)</caption>
+    <thead><tr><th scope="col">Miesiąc</th><th scope="col">Udział</th><th scope="col">Typowy miesiąc – przejazdy</th></tr></thead>
+    <tbody><tr><th scope="row">styczeń</th><td>3,3%</td><td>273&nbsp;220</td></tr><tr><th scope="row">luty</th><td>3,4%</td><td>279&nbsp;730</td></tr><tr><th scope="row">marzec</th><td>6,2%</td><td>509&nbsp;219</td></tr><tr><th scope="row">kwiecień</th><td>8,9%</td><td>727&nbsp;733</td></tr><tr><th scope="row">maj</th><td>12,6%</td><td>1&nbsp;030&nbsp;019</td></tr><tr><th scope="row">czerwiec</th><td>13,3%</td><td>1&nbsp;083&nbsp;965</td></tr><tr><th scope="row">lipiec</th><td>13,2%</td><td>1&nbsp;077&nbsp;565</td></tr><tr><th scope="row">sierpień</th><td>12,3%</td><td>1&nbsp;001&nbsp;614</td></tr><tr><th scope="row">wrzesień</th><td>11,7%</td><td>951&nbsp;343</td></tr><tr><th scope="row">październik</th><td>7,1%</td><td>576&nbsp;421</td></tr><tr><th scope="row">listopad</th><td>4,7%</td><td>385&nbsp;388</td></tr><tr><th scope="row">grudzień</th><td>3,3%</td><td>273&nbsp;242</td></tr></tbody>
+  </table></div></details></figure><p class="pill">Maj 2026: 1&nbsp;393&nbsp;542&nbsp;przejazdy – szczyt roku</p><p class="note">Licznik rejestruje przejazdy, nie osoby. Udziały: średnia 2023–2025, stałe liczniki. Maj 2026: suma 38 liczników.</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="baseny-letnie" aria-labelledby="baseny-letnie-tytul"><img class="photo" src="img/photos/warta.jpg" alt="" loading="lazy"><p class="kicker">Baseny letnie</p><h2 id="baseny-letnie-tytul">Lipiec i sierpień to prawie cały sezon basenów letnich</h2><p class="big">86<small>% biletów</small></p><figure class="chart"><div class="chart-svg"><svg viewBox="0 0 560 128.8" width="560" height="128.8" role="img" aria-label="Podział biletów sezonu basenów letnich na miesiące"><rect x="0" y="0" width="70.71147114711471" height="64" fill="var(--data-muted)" data-tip="Czerwiec · baseny letnie
+13,3% biletów sezonu
+Typowy czerwiec: ok. 9&nbsp;704&nbsp;bilety
+(średnia z lat 2023–2025)"><title>Czerwiec · baseny letnie
+13,3% biletów sezonu
+Typowy czerwiec: ok. 9&nbsp;704&nbsp;bilety
+(średnia z lat 2023–2025)</title></rect><text x="37.355735573557354" y="87.4" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">cze</text><text x="37.355735573557354" y="110.80000000000001" text-anchor="middle" font-size="18" fill="var(--ink-2)">13%</text><rect x="74.71147114711471" y="0" width="239.56835683568357" height="64" fill="var(--data)" data-tip="Lipiec · baseny letnie
+43,5% biletów sezonu
+Typowy lipiec: ok. 31,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)"><title>Lipiec · baseny letnie
+43,5% biletów sezonu
+Typowy lipiec: ok. 31,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></rect><text x="196.4956495649565" y="87.4" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">lip</text><text x="196.4956495649565" y="110.80000000000001" text-anchor="middle" font-size="18" fill="var(--ink-2)">43%</text><rect x="318.2798279827983" y="0" width="235.92799279927996" height="64" fill="var(--data)" data-tip="Sierpień · baseny letnie
+42,8% biletów sezonu
+Typowy sierpień: ok. 31,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)"><title>Sierpień · baseny letnie
+42,8% biletów sezonu
+Typowy sierpień: ok. 31,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></rect><text x="438.2438243824383" y="87.4" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">sie</text><text x="438.2438243824383" y="110.80000000000001" text-anchor="middle" font-size="18" fill="var(--ink-2)">43%</text><rect x="558.2078207820782" y="0" width="0" height="64" fill="var(--data-muted)" data-tip="Wrzesień · baseny letnie
+0,3% biletów sezonu
+Typowy wrzesień: ok. 234&nbsp;bilety
+(średnia z lat 2023–2025)"><title>Wrzesień · baseny letnie
+0,3% biletów sezonu
+Typowy wrzesień: ok. 234&nbsp;bilety
+(średnia z lat 2023–2025)</title></rect></svg></div><figcaption>Podział biletów sezonu basenów letnich na miesiące</figcaption><details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Baseny letnie – udział miesiąca w sezonie (średnia 2023–2025)"><table><caption>Baseny letnie – udział miesiąca w sezonie (średnia 2023–2025)</caption>
+    <thead><tr><th scope="col">Miesiąc</th><th scope="col">Udział</th><th scope="col">Typowy miesiąc – bilety</th></tr></thead>
+    <tbody><tr><th scope="row">czerwiec</th><td>13,3%</td><td>9&nbsp;704</td></tr><tr><th scope="row">lipiec</th><td>43,5%</td><td>31&nbsp;627</td></tr><tr><th scope="row">sierpień</th><td>42,8%</td><td>31&nbsp;157</td></tr><tr><th scope="row">wrzesień</th><td>0,3%</td><td>234</td></tr></tbody>
+  </table></div></details></figure><p class="lead">Na czerwiec i wrzesień zostaje tylko 14% sezonowych wejść.</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="plywalnie" aria-labelledby="plywalnie-tytul"><img class="photo" src="img/photos/ck-zamek-jesien-2025.jpg" alt="" loading="lazy"><p class="kicker">Pływalnie kryte</p><h2 id="plywalnie-tytul">Na pływalniach szczyt przypada w październiku</h2><figure class="chart"><div class="chart-svg"><svg viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Udział miesięcy w rocznym ruchu na krytych pływalniach"><path fill="var(--data-muted)" data-tip="Styczeń · pływalnie kryte
+9,4% rocznej liczby biletów
+Typowy styczeń: ok. 59,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M9.52,220.25V87.74203846153847Q9.52,81.74203846153847 15.52,81.74203846153847H38.480000000000004Q44.480000000000004,81.74203846153847 44.480000000000004,87.74203846153847V220.25Z"><title>Styczeń · pływalnie kryte
+9,4% rocznej liczby biletów
+Typowy styczeń: ok. 59,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="27" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sty</text><path fill="var(--data-muted)" data-tip="Luty · pływalnie kryte
+8,8% rocznej liczby biletów
+Typowy luty: ok. 55,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M55.519999999999996,220.25V96.57357692307693Q55.519999999999996,90.57357692307693 61.519999999999996,90.57357692307693H84.47999999999999Q90.47999999999999,90.57357692307693 90.47999999999999,96.57357692307693V220.25Z"><title>Luty · pływalnie kryte
+8,8% rocznej liczby biletów
+Typowy luty: ok. 55,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="73" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lut</text><path fill="var(--data-muted)" data-tip="Marzec · pływalnie kryte
+10,9% rocznej liczby biletów
+Typowy marzec: ok. 68,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M101.52,220.25V66.10476923076922Q101.52,60.10476923076922 107.52,60.10476923076922H130.48Q136.48,60.10476923076922 136.48,66.10476923076922V220.25Z"><title>Marzec · pływalnie kryte
+10,9% rocznej liczby biletów
+Typowy marzec: ok. 68,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="119" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">mar</text><path fill="var(--data-muted)" data-tip="Kwiecień · pływalnie kryte
+9,7% rocznej liczby biletów
+Typowy kwiecień: ok. 60,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M147.52,220.25V84.06223076923078Q147.52,78.06223076923078 153.52,78.06223076923078H176.48000000000002Q182.48000000000002,78.06223076923078 182.48000000000002,84.06223076923078V220.25Z"><title>Kwiecień · pływalnie kryte
+9,7% rocznej liczby biletów
+Typowy kwiecień: ok. 60,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="165" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">kwi</text><path fill="var(--data-muted)" data-tip="Maj · pływalnie kryte
+9,5% rocznej liczby biletów
+Typowy maj: ok. 59,8&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M193.52,220.25V86.56450000000001Q193.52,80.56450000000001 199.52,80.56450000000001H222.48000000000002Q228.48000000000002,80.56450000000001 228.48000000000002,86.56450000000001V220.25Z"><title>Maj · pływalnie kryte
+9,5% rocznej liczby biletów
+Typowy maj: ok. 59,8&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="211" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">maj</text><path fill="var(--data-muted)" data-tip="Czerwiec · pływalnie kryte
+6,7% rocznej liczby biletów
+Typowy czerwiec: ok. 42,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M239.52,220.25V128.07273076923076Q239.52,122.07273076923077 245.52,122.07273076923077H268.48Q274.48,122.07273076923077 274.48,128.07273076923076V220.25Z"><title>Czerwiec · pływalnie kryte
+6,7% rocznej liczby biletów
+Typowy czerwiec: ok. 42,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="257" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">cze</text><path fill="var(--data-muted)" data-tip="Lipiec · pływalnie kryte
+2,1% rocznej liczby biletów
+Typowy lipiec: ok. 13,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M285.52,220.25V195.78119230769232Q285.52,189.78119230769232 291.52,189.78119230769232H314.47999999999996Q320.47999999999996,189.78119230769232 320.47999999999996,195.78119230769232V220.25Z"><title>Lipiec · pływalnie kryte
+2,1% rocznej liczby biletów
+Typowy lipiec: ok. 13,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="303" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lip</text><path fill="var(--data-muted)" data-tip="Sierpień · pływalnie kryte
+3,5% rocznej liczby biletów
+Typowy sierpień: ok. 22,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M331.52,220.25V174.7326923076923Q331.52,168.7326923076923 337.52,168.7326923076923H360.47999999999996Q366.47999999999996,168.7326923076923 366.47999999999996,174.7326923076923V220.25Z"><title>Sierpień · pływalnie kryte
+3,5% rocznej liczby biletów
+Typowy sierpień: ok. 22,1&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="349" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">sie</text><path fill="var(--data-muted)" data-tip="Wrzesień · pływalnie kryte
+8,1% rocznej liczby biletów
+Typowy wrzesień: ok. 51,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M377.52,220.25V106.87703846153848Q377.52,100.87703846153848 383.52,100.87703846153848H406.47999999999996Q412.47999999999996,100.87703846153848 412.47999999999996,106.87703846153848V220.25Z"><title>Wrzesień · pływalnie kryte
+8,1% rocznej liczby biletów
+Typowy wrzesień: ok. 51,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="395" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">wrz</text><path fill="var(--data)" data-tip="Październik · pływalnie kryte
+12,1% rocznej liczby biletów
+Typowy październik: ok. 76,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M423.52,220.25V48.44169230769231Q423.52,42.44169230769231 429.52,42.44169230769231H452.47999999999996Q458.47999999999996,42.44169230769231 458.47999999999996,48.44169230769231V220.25Z"><title>Październik · pływalnie kryte
+12,1% rocznej liczby biletów
+Typowy październik: ok. 76,2&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="441" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)" font-weight="700">paź</text><text x="441" y="34.79169230769231" text-anchor="middle" font-size="17.85" font-weight="700" fill="var(--ink)">12,1%</text><path fill="var(--data-muted)" data-tip="Listopad · pływalnie kryte
+10,8% rocznej liczby biletów
+Typowy listopad: ok. 67,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M469.52,220.25V67.87107692307691Q469.52,61.87107692307691 475.52,61.87107692307691H498.47999999999996Q504.47999999999996,61.87107692307691 504.47999999999996,67.87107692307691V220.25Z"><title>Listopad · pływalnie kryte
+10,8% rocznej liczby biletów
+Typowy listopad: ok. 67,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="487" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">lis</text><path fill="var(--data-muted)" data-tip="Grudzień · pływalnie kryte
+8,6% rocznej liczby biletów
+Typowy grudzień: ok. 54,0&nbsp;tys. biletów
+(średnia z lat 2023–2025)" d="M515.52,220.25V100.40057692307691Q515.52,94.40057692307691 521.52,94.40057692307691H544.48Q550.48,94.40057692307691 550.48,100.40057692307691V220.25Z"><title>Grudzień · pływalnie kryte
+8,6% rocznej liczby biletów
+Typowy grudzień: ok. 54,0&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></path><text x="533" y="242.35" text-anchor="middle" font-size="17" fill="var(--ink-2)">gru</text><line x1="0" x2="560" y1="220.25" y2="220.25" stroke="var(--ink-3)" stroke-width="2"></line></svg></div><figcaption>Udział miesięcy w rocznym ruchu na krytych pływalniach</figcaption><details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Pływalnie kryte – udział miesiąca w rocznej liczbie biletów (średnia 2023–2025)"><table><caption>Pływalnie kryte – udział miesiąca w rocznej liczbie biletów (średnia 2023–2025)</caption>
+    <thead><tr><th scope="col">Miesiąc</th><th scope="col">Udział</th><th scope="col">Typowy miesiąc – bilety</th></tr></thead>
+    <tbody><tr><th scope="row">styczeń</th><td>9,4%</td><td>59&nbsp;382</td></tr><tr><th scope="row">luty</th><td>8,8%</td><td>55&nbsp;588</td></tr><tr><th scope="row">marzec</th><td>10,9%</td><td>68&nbsp;611</td></tr><tr><th scope="row">kwiecień</th><td>9,7%</td><td>60&nbsp;927</td></tr><tr><th scope="row">maj</th><td>9,5%</td><td>59&nbsp;842</td></tr><tr><th scope="row">czerwiec</th><td>6,7%</td><td>42&nbsp;065</td></tr><tr><th scope="row">lipiec</th><td>2,1%</td><td>13&nbsp;089</td></tr><tr><th scope="row">sierpień</th><td>3,5%</td><td>22&nbsp;097</td></tr><tr><th scope="row">wrzesień</th><td>8,1%</td><td>51&nbsp;177</td></tr><tr><th scope="row">październik</th><td>12,1%</td><td>76&nbsp;222</td></tr><tr><th scope="row">listopad</th><td>10,8%</td><td>67&nbsp;902</td></tr><tr><th scope="row">grudzień</th><td>8,6%</td><td>53&nbsp;963</td></tr></tbody>
+  </table></div></details></figure><p class="pill">Rekord: marzec 2026 – 79&nbsp;924&nbsp;bilety</p><p class="note">Latem część pływalni nie działa – w lipcu zwykle większość. Udział miesiąca w rocznej liczbie biletów, śr. 2023–2025.</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="nowa-plywalnia" aria-labelledby="nowa-plywalnia-tytul"><p class="kicker">Nowe miejsce · wrzesień 2026</p><h2 id="nowa-plywalnia-tytul">Nowa pływalnia na Grunwaldzie – we wrześniu najwięcej biletów</h2><p class="lead">Kryte pływalnie, liczba biletów we wrześniu 2026.</p><figure class="chart"><div class="chart-svg"><svg viewBox="0 0 560 330" width="560" height="330" role="img" aria-label="Bilety na krytych pływalniach"><text x="0" y="19.95" font-size="18.900000000000002" fill="var(--ink)" font-weight="700">Miejska Grunwald (nowa)</text><rect x="0" y="26.25" width="403.2" height="23.759999999999998" rx="6" fill="var(--data-strong)" data-tip="Pływalnia Miejska Grunwald (nowa)
+25&nbsp;824&nbsp;bilety we wrześniu 2026"><title>Pływalnia Miejska Grunwald (nowa)
+25&nbsp;824&nbsp;bilety we wrześniu 2026</title></rect><text x="419.2" y="45.257999999999996" font-size="21" font-weight="700" fill="var(--ink)">25&nbsp;824</text><text x="0" y="85.95" font-size="18.900000000000002" fill="var(--ink)">Atlantis</text><rect x="0" y="92.25" width="271.6728624535316" height="23.759999999999998" rx="6" fill="var(--data)" data-tip="Pływalnia Atlantis
+17&nbsp;400&nbsp;biletów we wrześniu 2026"><title>Pływalnia Atlantis
+17&nbsp;400&nbsp;biletów we wrześniu 2026</title></rect><text x="287.6728624535316" y="111.258" font-size="21" font-weight="700" fill="var(--ink)">17&nbsp;400</text><text x="0" y="151.95" font-size="18.900000000000002" fill="var(--ink)">Winogrady</text><rect x="0" y="158.25" width="253.99851301115243" height="23.759999999999998" rx="6" fill="var(--data)" data-tip="Pływalnia Winogrady
+16&nbsp;268&nbsp;biletów we wrześniu 2026"><title>Pływalnia Winogrady
+16&nbsp;268&nbsp;biletów we wrześniu 2026</title></rect><text x="269.99851301115245" y="177.258" font-size="21" font-weight="700" fill="var(--ink)">16&nbsp;268</text><text x="0" y="217.95" font-size="18.900000000000002" fill="var(--ink)">Rataje</text><rect x="0" y="224.25" width="150.4817843866171" height="23.759999999999998" rx="6" fill="var(--data)" data-tip="Pływalnia Rataje
+9&nbsp;638&nbsp;biletów we wrześniu 2026"><title>Pływalnia Rataje
+9&nbsp;638&nbsp;biletów we wrześniu 2026</title></rect><text x="166.4817843866171" y="243.258" font-size="21" font-weight="700" fill="var(--ink)">9&nbsp;638</text><text x="0" y="283.95" font-size="18.900000000000002" fill="var(--ink)">Chwiałka</text><rect x="0" y="290.25" width="6.901115241635688" height="23.759999999999998" rx="6" fill="var(--data)" data-tip="Pływalnia Chwiałka
+442&nbsp;bilety we wrześniu 2026"><title>Pływalnia Chwiałka
+442&nbsp;bilety we wrześniu 2026</title></rect><text x="22.901115241635686" y="309.258" font-size="21" font-weight="700" fill="var(--ink)">442</text></svg></div><figcaption>Bilety na krytych pływalniach we wrześniu 2026</figcaption><details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Bilety na krytych pływalniach – wrzesień 2026"><table><caption>Bilety na krytych pływalniach – wrzesień 2026</caption>
+    <thead><tr><th scope="col">Pływalnia</th><th scope="col">Bilety</th></tr></thead>
+    <tbody><tr><th scope="row">Pływalnia Miejska Grunwald</th><td>25&nbsp;824</td></tr><tr><th scope="row">Pływalnia Atlantis</th><td>17&nbsp;400</td></tr><tr><th scope="row">Pływalnia Winogrady</th><td>16&nbsp;268</td></tr><tr><th scope="row">Pływalnia Rataje</th><td>9&nbsp;638</td></tr><tr><th scope="row">Pływalnia Chwiałka</th><td>442</td></tr></tbody>
+  </table></div></details></figure><p class="lead">Działa od maja 2026. Pozostałe kryte pływalnie <b>sprzedały o 6% więcej biletów r/r</b> (I–V).</p><p class="note">Rataje i Chwiałka: wrzesień po wakacyjnej przerwie. Porównanie r/r: I–V 2026, gdy w obu latach działały wszystkie pływalnie.</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="lodowiska" aria-labelledby="lodowiska-tytul"><p class="kicker">Lodowiska</p><h2 id="lodowiska-tytul">Zimą Poznań przesiada się z roweru na łyżwy</h2><p class="lead">Grudzień i styczeń to <b>51%</b> sezonu lodowisk.</p><figure class="chart"><div class="chart-svg"><svg viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="Udział miesięcy w rocznym ruchu: rowery i lodowiska"><rect x="6.533333333333333" y="148.19542857142858" width="33.599999999999994" height="16.60457142857143" rx="5" fill="var(--data)" data-tip="Styczeń · rowery
+3,3% rocznych przejazdów
+Typowy styczeń: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Styczeń · rowery
+3,3% rocznych przejazdów
+Typowy styczeń: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="53.199999999999996" y="147.7977142857143" width="33.599999999999994" height="17.002285714285716" rx="5" fill="var(--data)" data-tip="Luty · rowery
+3,4% rocznych przejazdów
+Typowy luty: ok. 279,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Luty · rowery
+3,4% rocznych przejazdów
+Typowy luty: ok. 279,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="99.86666666666666" y="133.828" width="33.599999999999994" height="30.972000000000005" rx="5" fill="var(--data)" data-tip="Marzec · rowery
+6,2% rocznych przejazdów
+Typowy marzec: ok. 509,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Marzec · rowery
+6,2% rocznych przejazdów
+Typowy marzec: ok. 509,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="146.53333333333333" y="120.50457142857144" width="33.599999999999994" height="44.29542857142858" rx="5" fill="var(--data)" data-tip="Kwiecień · rowery
+8,9% rocznych przejazdów
+Typowy kwiecień: ok. 727,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Kwiecień · rowery
+8,9% rocznych przejazdów
+Typowy kwiecień: ok. 727,7&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="193.2" y="102.11028571428572" width="33.599999999999994" height="62.68971428571429" rx="5" fill="var(--data)" data-tip="Maj · rowery
+12,6% rocznych przejazdów
+Typowy maj: ok. 1,03&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Maj · rowery
+12,6% rocznych przejazdów
+Typowy maj: ok. 1,03&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="239.86666666666665" y="98.82914285714286" width="33.599999999999994" height="65.97085714285716" rx="5" fill="var(--data)" data-tip="Czerwiec · rowery
+13,3% rocznych przejazdów
+Typowy czerwiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Czerwiec · rowery
+13,3% rocznych przejazdów
+Typowy czerwiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="286.53333333333336" y="99.22685714285716" width="33.599999999999994" height="65.57314285714286" rx="5" fill="var(--data)" data-tip="Lipiec · rowery
+13,2% rocznych przejazdów
+Typowy lipiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Lipiec · rowery
+13,2% rocznych przejazdów
+Typowy lipiec: ok. 1,08&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="333.2" y="103.85028571428572" width="33.599999999999994" height="60.94971428571429" rx="5" fill="var(--data)" data-tip="Sierpień · rowery
+12,3% rocznych przejazdów
+Typowy sierpień: ok. 1,00&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Sierpień · rowery
+12,3% rocznych przejazdów
+Typowy sierpień: ok. 1,00&nbsp;mln przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="379.8666666666667" y="106.88285714285715" width="33.599999999999994" height="57.91714285714287" rx="5" fill="var(--data)" data-tip="Wrzesień · rowery
+11,7% rocznych przejazdów
+Typowy wrzesień: ok. 951,3&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Wrzesień · rowery
+11,7% rocznych przejazdów
+Typowy wrzesień: ok. 951,3&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="426.53333333333336" y="129.7017142857143" width="33.599999999999994" height="35.098285714285716" rx="5" fill="var(--data)" data-tip="Październik · rowery
+7,1% rocznych przejazdów
+Typowy październik: ok. 576,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Październik · rowery
+7,1% rocznych przejazdów
+Typowy październik: ok. 576,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="473.2" y="141.33485714285715" width="33.599999999999994" height="23.465142857142858" rx="5" fill="var(--data)" data-tip="Listopad · rowery
+4,7% rocznych przejazdów
+Typowy listopad: ok. 385,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Listopad · rowery
+4,7% rocznych przejazdów
+Typowy listopad: ok. 385,4&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="519.8666666666666" y="148.19542857142858" width="33.599999999999994" height="16.60457142857143" rx="5" fill="var(--data)" data-tip="Grudzień · rowery
+3,3% rocznych przejazdów
+Typowy grudzień: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)"><title>Grudzień · rowery
+3,3% rocznych przejazdów
+Typowy grudzień: ok. 273,2&nbsp;tys. przejazdów
+(średnia z lat 2023–2025, 31 stałych liczników)</title></rect><rect x="6.533333333333333" y="195.2" width="33.599999999999994" height="136.26685714285716" rx="5" fill="var(--data-strong)" data-tip="Styczeń · lodowiska
+27,4% rocznej liczby biletów
+Typowy styczeń: ok. 21,5&nbsp;tys. biletów
+(średnia z lat 2023–2025)"><title>Styczeń · lodowiska
+27,4% rocznej liczby biletów
+Typowy styczeń: ok. 21,5&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></rect><rect x="53.199999999999996" y="195.2" width="33.599999999999994" height="103.55485714285714" rx="5" fill="var(--data-strong)" data-tip="Luty · lodowiska
+20,8% rocznej liczby biletów
+Typowy luty: ok. 16,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)"><title>Luty · lodowiska
+20,8% rocznej liczby biletów
+Typowy luty: ok. 16,4&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></rect><rect x="99.86666666666666" y="195.2" width="33.599999999999994" height="31.61828571428572" rx="5" fill="var(--data-strong)" data-tip="Marzec · lodowiska
+6,4% rocznej liczby biletów
+Typowy marzec: ok. 4&nbsp;997&nbsp;biletów
+(średnia z lat 2023–2025)"><title>Marzec · lodowiska
+6,4% rocznej liczby biletów
+Typowy marzec: ok. 4&nbsp;997&nbsp;biletów
+(średnia z lat 2023–2025)</title></rect><rect x="146.53333333333333" y="195.2" width="33.599999999999994" height="3.6788571428571433" rx="5" fill="var(--data-strong)" data-tip="Kwiecień · lodowiska
+0,7% rocznej liczby biletów
+Typowy kwiecień: ok. 581&nbsp;biletów
+(średnia z lat 2023–2025)"><title>Kwiecień · lodowiska
+0,7% rocznej liczby biletów
+Typowy kwiecień: ok. 581&nbsp;biletów
+(średnia z lat 2023–2025)</title></rect><rect x="193.2" y="195.2" width="33.599999999999994" height="3" rx="5" fill="var(--data-strong)" data-tip="Maj · lodowiska
+0,0% rocznej liczby biletów
+Typowy maj: ok. 10&nbsp;biletów
+(średnia z lat 2023–2025)"><title>Maj · lodowiska
+0,0% rocznej liczby biletów
+Typowy maj: ok. 10&nbsp;biletów
+(średnia z lat 2023–2025)</title></rect><rect x="286.53333333333336" y="195.2" width="33.599999999999994" height="3" rx="5" fill="var(--data-strong)" data-tip="Lipiec · lodowiska
+0,3% rocznej liczby biletów
+Typowy lipiec: ok. 262&nbsp;bilety
+(średnia z lat 2023–2025)"><title>Lipiec · lodowiska
+0,3% rocznej liczby biletów
+Typowy lipiec: ok. 262&nbsp;bilety
+(średnia z lat 2023–2025)</title></rect><rect x="333.2" y="195.2" width="33.599999999999994" height="3" rx="5" fill="var(--data-strong)" data-tip="Sierpień · lodowiska
+0,5% rocznej liczby biletów
+Typowy sierpień: ok. 363&nbsp;bilety
+(średnia z lat 2023–2025)"><title>Sierpień · lodowiska
+0,5% rocznej liczby biletów
+Typowy sierpień: ok. 363&nbsp;bilety
+(średnia z lat 2023–2025)</title></rect><rect x="379.8666666666667" y="195.2" width="33.599999999999994" height="3.6291428571428574" rx="5" fill="var(--data-strong)" data-tip="Wrzesień · lodowiska
+0,7% rocznej liczby biletów
+Typowy wrzesień: ok. 570&nbsp;biletów
+(średnia z lat 2023–2025)"><title>Wrzesień · lodowiska
+0,7% rocznej liczby biletów
+Typowy wrzesień: ok. 570&nbsp;biletów
+(średnia z lat 2023–2025)</title></rect><rect x="426.53333333333336" y="195.2" width="33.599999999999994" height="21.625714285714285" rx="5" fill="var(--data-strong)" data-tip="Październik · lodowiska
+4,3% rocznej liczby biletów
+Typowy październik: ok. 3&nbsp;417&nbsp;biletów
+(średnia z lat 2023–2025)"><title>Październik · lodowiska
+4,3% rocznej liczby biletów
+Typowy październik: ok. 3&nbsp;417&nbsp;biletów
+(średnia z lat 2023–2025)</title></rect><rect x="473.2" y="195.2" width="33.599999999999994" height="73.42800000000001" rx="5" fill="var(--data-strong)" data-tip="Listopad · lodowiska
+14,8% rocznej liczby biletów
+Typowy listopad: ok. 11,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)"><title>Listopad · lodowiska
+14,8% rocznej liczby biletów
+Typowy listopad: ok. 11,6&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></rect><rect x="519.8666666666666" y="195.2" width="33.599999999999994" height="119.36400000000002" rx="5" fill="var(--data-strong)" data-tip="Grudzień · lodowiska
+24,0% rocznej liczby biletów
+Typowy grudzień: ok. 18,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)"><title>Grudzień · lodowiska
+24,0% rocznej liczby biletów
+Typowy grudzień: ok. 18,9&nbsp;tys. biletów
+(średnia z lat 2023–2025)</title></rect><text x="23.333333333333332" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">sty</text><text x="70" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">lut</text><text x="116.66666666666666" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">mar</text><text x="163.33333333333334" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">kwi</text><text x="210" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">maj</text><text x="256.66666666666663" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">cze</text><text x="303.3333333333333" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">lip</text><text x="349.99999999999994" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">sie</text><text x="396.66666666666663" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">wrz</text><text x="443.3333333333333" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">paź</text><text x="489.99999999999994" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">lis</text><text x="536.6666666666666" y="185.76" text-anchor="middle" font-size="16" fill="var(--ink-2)">gru</text><text x="0" y="16" font-size="17.6" font-weight="700" fill="var(--ink)">Rowery ↑</text><text x="0" y="354" font-size="17.6" font-weight="700" fill="var(--ink)">Lodowiska ↓</text></svg></div><figcaption>Udział miesięcy w rocznym ruchu: rowery (u góry) i lodowiska (u dołu)</figcaption><details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Rowery i lodowiska – udział miesiąca w rocznym ruchu (średnia 2023–2025)"><table><caption>Rowery i lodowiska – udział miesiąca w rocznym ruchu (średnia 2023–2025)</caption>
+    <thead><tr><th scope="col">Miesiąc</th><th scope="col">Rowery – udział</th><th scope="col">Rowery – typowy miesiąc</th><th scope="col">Lodowiska – udział</th><th scope="col">Lodowiska – typowy miesiąc</th></tr></thead>
+    <tbody><tr><th scope="row">styczeń</th><td>3,3%</td><td>273&nbsp;220</td><td>27,4%</td><td>21&nbsp;543</td></tr><tr><th scope="row">luty</th><td>3,4%</td><td>279&nbsp;730</td><td>20,8%</td><td>16&nbsp;373</td></tr><tr><th scope="row">marzec</th><td>6,2%</td><td>509&nbsp;219</td><td>6,4%</td><td>4&nbsp;997</td></tr><tr><th scope="row">kwiecień</th><td>8,9%</td><td>727&nbsp;733</td><td>0,7%</td><td>581</td></tr><tr><th scope="row">maj</th><td>12,6%</td><td>1&nbsp;030&nbsp;019</td><td>0,0%</td><td>10</td></tr><tr><th scope="row">czerwiec</th><td>13,3%</td><td>1&nbsp;083&nbsp;965</td><td>0,0%</td><td>0</td></tr><tr><th scope="row">lipiec</th><td>13,2%</td><td>1&nbsp;077&nbsp;565</td><td>0,3%</td><td>262</td></tr><tr><th scope="row">sierpień</th><td>12,3%</td><td>1&nbsp;001&nbsp;614</td><td>0,5%</td><td>363</td></tr><tr><th scope="row">wrzesień</th><td>11,7%</td><td>951&nbsp;343</td><td>0,7%</td><td>570</td></tr><tr><th scope="row">październik</th><td>7,1%</td><td>576&nbsp;421</td><td>4,3%</td><td>3&nbsp;417</td></tr><tr><th scope="row">listopad</th><td>4,7%</td><td>385&nbsp;388</td><td>14,8%</td><td>11&nbsp;605</td></tr><tr><th scope="row">grudzień</th><td>3,3%</td><td>273&nbsp;242</td><td>24,0%</td><td>18&nbsp;865</td></tr></tbody>
+  </table></div></details></figure><p class="note">Udział miesiąca w rocznym ruchu, śr. 2023–2025.</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="rok-2025" aria-labelledby="rok-2025-tytul"><img class="photo" src="img/photos/jezioro-maltanskie-wiosna-2026-6.jpg" alt="" loading="lazy"><p class="kicker">Rok 2025</p><h2 id="rok-2025-tytul">Sportowy Poznań w trzech wielkich liczbach</h2><ul class="tiles"><li><p class="tile-value">1,52&nbsp;mln</p><p class="tile-text">wizyt w Termach Maltańskich<span class="sub">najwięcej w zestawieniu 2019–2025; w 2020 r. 0,6 mln</span></p></li><li><p class="tile-value">706,7&nbsp;tys.</p><p class="tile-text">kibiców na 24 meczach przy ul. Bułgarskiej<span class="sub">najwyższa frekwencja w historii stadionu; suma widzów, nie osób</span></p></li><li><p class="tile-value">12&nbsp;625</p><p class="tile-text">biegaczy 17. Poznań Półmaratonu<span class="sub">największa impreza biegowa w mieście</span></p></li></ul><p class="source">Źródło: Badam – Sport w Poznaniu 2025.</p></section><section class="story" id="pokolenia" aria-labelledby="pokolenia-tytul"><p class="kicker">Od ucznia po seniora</p><h2 id="pokolenia-tytul">Sport w Poznaniu w każdym wieku</h2><p class="lead">Zajęcia organizowane lub wspierane przez miasto.</p><ul class="tiles"><li><p class="tile-value">9&nbsp;600</p><p class="tile-text"><span class="who">Dzieci i młodzież</span>uczestników 112 Młodzieżowych Centrów Sportu<span class="sub">2025</span></p></li><li><p class="tile-value">5&nbsp;862</p><p class="tile-text"><span class="who">Uczniowie</span>w klasach sportowych i mistrzostwa sportowego – ok. 6 na 100 uczniów<span class="sub">stan na 30.09.2025</span></p></li><li><p class="tile-value">6&nbsp;026</p><p class="tile-text"><span class="who">Seniorzy</span>uczestników zajęć Trenera Senioralnego<span class="sub">2025 – ok. 3 razy więcej niż w 2015 r.</span></p></li></ul><p class="source">Źródło: Badam – Sport w Poznaniu 2025.</p></section><section class="story" id="kalendarz" aria-labelledby="kalendarz-tytul"><img class="photo" src="img/photos/panorama-poznania.jpg" alt="" loading="lazy"><p class="kicker">Kalendarz sportów Poznania</p><h2 id="kalendarz-tytul">Jaki sport wybierzesz w tym miesiącu?</h2><ol class="calendar"><li data-month="0"><span class="month">styczeń</span> <span class="sport">łyżwy</span></li><li data-month="1"><span class="month">luty</span> <span class="sport">łyżwy</span></li><li data-month="2"><span class="month">marzec</span> <span class="sport">pływalnia</span></li><li data-month="3"><span class="month">kwiecień</span> <span class="sport">pływalnia</span></li><li data-month="4"><span class="month">maj</span> <span class="sport">rower</span></li><li data-month="5"><span class="month">czerwiec</span> <span class="sport">basen i rower</span></li><li data-month="6"><span class="month">lipiec</span> <span class="sport">basen</span></li><li data-month="7"><span class="month">sierpień</span> <span class="sport">basen</span></li><li data-month="8"><span class="month">wrzesień</span> <span class="sport">rower</span></li><li data-month="9"><span class="month">październik</span> <span class="sport">pływalnia</span></li><li data-month="10"><span class="month">listopad</span> <span class="sport">łyżwy</span></li><li data-month="11"><span class="month">grudzień</span> <span class="sport">łyżwy</span></li></ol><p class="note">Sport w szczycie swojego sezonu: ten, który w danym miesiącu ma największą część swojego rocznego ruchu (śr. 2023–2025). To rytm, nie popularność.</p><p class="lead">Dane źródłowe: <a href="https://badam.poznan.pl">badam.poznan.pl</a> (dane do: wrzesień 2026).</p><p class="source">Źródło: Badam (POSiR, MOS, liczniki rowerowe).</p></section><section class="story" id="dane-i-metoda" aria-labelledby="metoda-tytul">
+  <p class="kicker">Dane i metoda</p><h2 id="metoda-tytul">Skąd są te liczby</h2>
+  <ul>
+    <li>Dane miesięczne Badam (I 2022 – wrzesień 2026): liczniki rowerowe, pływalnie, baseny letnie, lodowiska i korty POSiR oraz MOS; dane roczne z zestawienia „Sport w Poznaniu w 2025 r.”.</li>
+    <li>„Rytm roku” to udział każdego miesiąca w rocznym ruchu, średnia 2023–2025. Rowery liczone na 31 licznikach działających przez cały okres.</li>
+    <li>Licznik rowerowy rejestruje przejazdy, nie osoby; bilety i frekwencja to wejścia, nie liczba różnych osób.</li>
+    <li>Porównania rok do roku tylko dla tych samych obiektów i liczników. Latem część krytych pływalni nie działa – w lipcu zwykle większość.</li>
+  </ul>
+  <p>Pełny opis: <a href="https://github.com/Janoz94/sportowy-rok-poznania/blob/main/docs/metodyka.md">metodyka</a>.</p>
+</section></main>
+
+  <footer class="site">
+    <p>Źródło danych: <a href="https://badam.poznan.pl">Badam – Baza Danych Miasta Poznania</a> (dane miesięczne POSiR, MOS i liczników rowerowych; dane roczne „Sport w Poznaniu”). Praca w wyzwaniu Klubu Języka Danych × Badam.</p>
+    <p>Opracowanie: Jan Rutkowski · <a href="https://github.com/Janoz94">GitHub</a> · <a href="https://www.linkedin.com/in/rutkowski-jan/">LinkedIn</a> · <a href="https://github.com/Janoz94/sportowy-rok-poznania">kod strony i materiałów</a></p>
+  </footer>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden=""></div>
+<script>
+  // Runtime enhancements of the static page (content works without them):
+  // 1) tooltip with the exact value when hovering a bar (keyboard and screen-reader users get the data tables)
+  const tooltip = document.getElementById("tooltip");
+  document.addEventListener("pointermove", (e) => {
+    const mark = e.target.closest?.("[data-tip]");
+    if (!mark) { tooltip.hidden = true; return; }
+    // one fact per line: first line = what (bold), a line in brackets = basis of the number (smaller)
+    const lines = mark.dataset.tip.split("\n");
+    tooltip.replaceChildren(...lines.map((line, i) => {
+      const el = document.createElement(i === 0 ? "strong" : "span");
+      el.textContent = line;
+      if (i > 0) el.className = line.startsWith("(") ? "basis" : "";
+      if (i > 0) el.style.display = "block";
+      return el;
+    }));
+    tooltip.hidden = false;
+    const pad = 14, w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+    tooltip.style.left = Math.min(e.clientX + pad, innerWidth - w - 8) + "px";
+    tooltip.style.top = (e.clientY - h - pad < 8 ? e.clientY + pad : e.clientY - h - pad) + "px";
+  });
+  document.addEventListener("pointerleave", () => { tooltip.hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") tooltip.hidden = true; });
+  // 2) sport calendar: highlight the reader's current month
+  const now = document.querySelector(`.calendar [data-month="${new Date().getMonth()}"]`);
+  if (now) {
+    now.classList.add("now");
+    now.setAttribute("aria-current", "date");
+    now.insertAdjacentHTML("beforeend", '<span class="sr-only"> (bieżący miesiąc)</span>');
+  }
+  // 3) reading progress: mark the section that crosses the middle of the screen
+  const dots = [...document.querySelectorAll("nav.progress a")];
+  const count = document.getElementById("progress-count");
+  const sections = dots.map((a) => document.getElementById(a.hash.slice(1)));
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const i = sections.indexOf(e.target);
+      dots.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current")));
+      count.textContent = `${i + 1}/${dots.length}`;
+    }
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  sections.forEach((s) => observer.observe(s));
+</script>
+
+
+
+
+</body></html>

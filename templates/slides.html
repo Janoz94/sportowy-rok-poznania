@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Sportowy rok Poznania – karuzela</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/css/badam.css">
+<style>
+  /* Facebook 4:5 slide (1080×1350). Seen at ~1/3 scale on a phone → minimum sizes: body 34–38 px, footnotes 26 px. */
+  body { background: #8a8f94; padding: 40px; display: flex; flex-direction: column; gap: 40px; align-items: center; }
+  .slide { width: 1080px; height: 1350px; background: var(--paper); position: relative; overflow: hidden;
+           display: flex; flex-direction: column; padding: 70px 80px 0; }
+  .slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14px; background: var(--badam-red); z-index: 1; }
+  .kicker { font-size: 30px; font-weight: 700; color: var(--badam-red-text); margin-bottom: 16px; }
+  .slide h2 { font-size: 64px; font-weight: 800; letter-spacing: -.012em; }
+  .lead { font-size: 36px; color: var(--ink-2); margin: 22px 0 0; line-height: 1.35; }
+  .lead b { color: var(--ink); }
+  .big { font-size: 150px; font-weight: 800; color: var(--data-strong); line-height: 1; letter-spacing: -.03em; }
+  .big small { font-size: 52px; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+  .chart { margin-top: 34px; }
+  .note { font-size: 26px; color: var(--ink-3); margin-top: 18px; line-height: 1.35; }
+  .grow { flex: 1; }
+  .slide > * { flex-shrink: 0; }
+  footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 0 -80px;
+           padding: 24px 80px 34px; border-top: 2px solid var(--grid); font-size: 26px; color: var(--ink-3);
+           background: var(--paper); line-height: 1.3; }
+  footer img { height: 44px; display: block; }
+  .page { font-weight: 700; color: var(--ink-2); }
+  /* photo on top, text always on a solid surface (Badam accessibility rule: no text directly on photos) */
+  .photo { margin: -70px -80px 52px; background: center/cover no-repeat; flex: none; }
+  .pill { display: inline-block; align-self: flex-start; background: var(--sand); color: var(--ink); font-size: 32px;
+          font-weight: 700; padding: 12px 26px; border-radius: 26px; margin-top: 30px; }
+  .row h3 { font-size: 32px; font-weight: 700; margin-top: 16px; }
+  .row h3 span { font-weight: 400; color: var(--ink-2); }
+  .tiles { display: flex; flex-direction: column; gap: 26px; margin-top: 40px; }
+  .tile { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; background: var(--panel);
+          border-radius: 18px; padding: 26px 32px; }
+  .tile-value { font-size: 66px; font-weight: 800; color: var(--data-strong); line-height: 1.05; letter-spacing: -.02em; }
+  .tile-text { font-size: 32px; line-height: 1.3; }
+  .tile-text span { display: block; font-size: 26px; color: var(--ink-3); margin-top: 4px; }
+  .tile-text .who { display: block; font-size: 26px; font-weight: 700; color: var(--badam-red-text); margin-bottom: 4px; }
+  .big-tiles { gap: 24px; }
+  .big-tiles .tile { padding: 26px 34px; grid-template-columns: 270px 1fr; }
+  .big-tiles .tile-value { font-size: 84px; }
+  .big-tiles .tile-text { font-size: 34px; }
+  .calendar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 34px; }
+  .calendar div { background: var(--panel); border-radius: 12px; padding: 12px 10px; text-align: center; }
+  .calendar b { display: block; font-size: 26px; color: var(--ink-2); font-weight: 600; }
+  .calendar span { display: block; font-size: 30px; font-weight: 700; color: var(--ink); }
+  .calendar .now { background: var(--sand); }
+  .calendar .tie { font-size: 24px; line-height: 1.15; }
+  /* PDF (tools/build.py prints this page): one slide per page, carousel only */
+  @page { size: 1080px 1350px; margin: 0; }
+  @media print {
+    body { padding: 0; gap: 0; background: none; display: block; }
+    .slide { break-after: page; }
+    .slide[data-extra] { display: none; }
+  }
+</style>
+</head>
+<body>
+<main id="slides"></main>
+<script type="module">
+// Slide renderer: lays out the shared content (site/js/content.js) as fixed 1080×1350 Facebook slides.
+import { buildContent, SOURCE_MONTHLY, AUTHOR } from "../site/js/content.js";
+
+const D = await (await fetch("../site/data/sport_year.json")).json();
+const { slides, monthly } = buildContent(D);
+const PHOTOS = "../site/img/photos/";
+const attr = (style) => (style ? ` style="${style}"` : "");
+
+function renderBlock(b) {
+  switch (b.type) {
+    case "photo":
+      return `<div class="photo" style="height:${b.height}px;background-image:url(${PHOTOS}${b.file});background-position:${b.pos}" aria-hidden="true"></div>`;
+    case "kicker": return `<div class="kicker">${b.text}</div>`;
+    case "title": return `<h2>${b.text}</h2>`;
+    case "big": return `<div class="big num"${attr(b.style)}>${b.html}</div>`;
+    case "lead": return `<p class="lead"${attr(b.style)}>${b.html}</p>`;
+    case "note": return `<p class="note"${attr(b.style)}>${b.html}</p>`;
+    case "pill": return `<span class="pill">${b.text}</span>`;
+    case "chart":
+      return `<div class="chart"${attr(b.style)}>${b.slideCaption ? `<p class="note" style="margin:0 0 14px;font-size:28px;color:var(--ink-2)">${b.caption}</p>` : ""}${b.svg(false)}</div>`;
+    case "rows":
+      return b.items.map((r) => `<div class="row"><h3>${r.title} <span>– ${r.note}</span></h3>${r.svg(false)}</div>`).join("");
+    case "tiles":
+      return `<div class="tiles${b.big ? " big-tiles" : ""}"${attr(b.style)}>${b.items.map((t) =>
+        `<div class="tile"><div class="tile-value num">${t.value}</div><div class="tile-text">${t.who ? `<span class="who">${t.who}</span>` : ""}${t.text}<span>${t.sub}</span></div></div>`).join("")}</div>`;
+    case "calendar":
+      return `<div class="calendar">${b.items.map((c) => `<div${c.now ? ' class="now"' : ""}><b>${c.abbr}</b>${c.tie
+        ? `<span class="tie">${c.text.replace(" i ", "<br>i ")}</span>` : `<span>${c.text}</span>`}</div>`).join("")}</div>`;
+    default: throw new Error(`unknown block type: ${b.type}`);
+  }
+}
+
+const N = slides.length;
+// footer: data source + author credit (left), page number + Badam logo (right)
+const footer = (n, src = SOURCE_MONTHLY) => `<footer><span>${src}<br>Opracowanie: ${AUTHOR.name}</span><span style="display:flex;align-items:center;gap:28px">${n ? `<span class="page">${n}/${N}</span>` : ""}<img src="../site/img/badam_logo_red.png" alt="badam.poznan.pl"></span></footer>`;
+const section = (s, name, n, extra = false) =>
+  `<section class="slide" data-name="${name}"${extra ? ' data-extra="1"' : ""} data-alt="${s.alt.replaceAll('"', "&quot;")}">${s.blocks.map(renderBlock).join("")}<div class="grow"></div>${footer(n, s.source)}</section>`;
+
+document.getElementById("slides").innerHTML =
+  slides.map((s, i) => section(s, `slajd_${String(i + 1).padStart(2, "0")}`, i + 1)).join("")
+  + section(monthly, monthly.name, 0, true);
+await document.fonts.ready;
+// guard: nothing may overflow the slide (the footer must stay fully visible); checked by tools/build.py
+const overflow = [...document.querySelectorAll(".slide")].filter((s) => s.scrollHeight > s.clientHeight + 1).map((s) => s.dataset.name);
+document.body.dataset.overflow = overflow.join(",");
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

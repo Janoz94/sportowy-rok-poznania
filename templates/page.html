@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!-- Build template. tools/build.py renders it in Chrome and saves the result as static HTML to site/index.html
+     (content is in the HTML, so the published page works without JavaScript and is fully readable by screen readers).
+     The <base> tag and the script marked data-build are removed from the published file. -->
+<base href="../site/" data-build>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sportowy rok Poznania</title>
+<meta name="author" content="Jan Rutkowski">
+<meta name="description" content="Rowery od maja do września, baseny w wakacje, pływalnie od jesieni do wiosny, łyżwy zimą. Na danych Badam: jak Poznań zmienia sport razem z porami roku.">
+<meta property="og:title" content="Sportowy rok Poznania">
+<meta property="og:description" content="Poznań ćwiczy cały rok. Zmienia tylko dyscyplinę – historia na danych Badam.">
+<meta property="og:image" content="https://janoz94.github.io/sportowy-rok-poznania/img/og-image.png">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/badam.css">
+<style>
+  /* Page: one readable column (story), charts scale with the column, every chart has a caption and a data table. */
+  :root { --on-sand: #001219; --focus: #0A9396; --measure: 680px; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --badam-red-text: #ff8a8e; --ink: #eef2f4; --ink-2: #c3ccd1; --ink-3: #a3aeb3;
+      --paper: #0d1a20; --panel: #16262e; --grid: #29404a;
+      --data: #2BA3A4; --data-strong: #8fd8d9; --data-muted: #3a5059; --focus: #8fd8d9;
+    }
+  }
+  body { background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.6; }
+  .skip { position: absolute; left: 16px; top: -60px; background: var(--paper); color: var(--ink); padding: 10px 16px;
+          border: 2px solid var(--focus); border-radius: 8px; z-index: 10; }
+  .skip:focus { top: 16px; }
+  a { color: var(--data-strong); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .bar { height: 8px; background: var(--badam-red); }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 20px; }
+  header.masthead { padding: 28px 0 8px; display: flex; flex-direction: column; gap: 12px; }
+  .brand { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand img { height: 30px; width: auto; display: block; }
+  .eyebrow, .kicker { font-size: 15px; font-weight: 700; color: var(--badam-red-text); letter-spacing: .02em; margin: 0; }
+  h1 { font-size: clamp(34px, 8vw, 48px); font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+  .intro { font-size: 20px; color: var(--ink-2); margin: 0; }
+  .updated { font-size: 15px; color: var(--ink-3); margin: 0; }
+  .byline { font-size: 16px; color: var(--ink-2); margin: 0; }
+  nav.toc { background: var(--panel); border-radius: 14px; padding: 16px 20px; margin: 18px 0 8px; }
+  nav.toc h2 { font-size: 16px; margin: 0 0 6px; }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2 240px; font-size: 16px; }
+  nav.toc li { break-inside: avoid; }
+  section.story { padding: 40px 0 8px; border-top: 1px solid var(--grid); margin-top: 32px; scroll-margin-top: 16px; }
+  section.story h2 { font-size: clamp(26px, 5.5vw, 34px); font-weight: 800; letter-spacing: -.01em; margin: 6px 0 0; text-wrap: balance; }
+  .photo { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 20px; }
+  .lead { font-size: 20px; color: var(--ink-2); margin: 14px 0 0; }
+  .lead b { color: var(--ink); }
+  .big { font-size: clamp(48px, 12vw, 76px); font-weight: 800; color: var(--data-strong); line-height: 1.05;
+         letter-spacing: -.02em; margin: 18px 0 0; }
+  .big small { font-size: .4em; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+  .note { font-size: 16px; color: var(--ink-3); margin: 12px 0 0; }
+  .pill { display: inline-block; background: var(--sand); color: var(--on-sand); font-weight: 700; padding: 6px 16px;
+          border-radius: 18px; margin: 16px 0 0; }
+  figure.chart { margin: 22px 0 0; }
+  .chart-svg svg { width: 100%; height: auto; display: block; max-width: 600px; }
+  figure.chart figcaption { font-size: 16px; color: var(--ink-2); margin: 8px 0 0; }
+  figure.chart figcaption strong { color: var(--ink); }
+  details { margin: 10px 0 0; font-size: 16px; }
+  summary { cursor: pointer; color: var(--data-strong); font-weight: 600; min-height: 32px; }
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table { border-collapse: collapse; font-size: 15px; min-width: 260px; }
+  caption { text-align: left; font-weight: 600; color: var(--ink-2); padding-bottom: 6px; }
+  th, td { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--grid); text-align: left; }
+  td { font-variant-numeric: tabular-nums; text-align: right; }
+  ul.tiles { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+  ul.tiles li { background: var(--panel); border-radius: 14px; padding: 16px 20px; display: grid;
+                grid-template-columns: minmax(130px, 34%) 1fr; gap: 16px; align-items: center; }
+  .tile-value { font-size: clamp(28px, 6vw, 38px); font-weight: 800; color: var(--data-strong); margin: 0; line-height: 1.1; }
+  .tile-text { margin: 0; }
+  .tile-text .who { display: block; font-size: 14px; font-weight: 700; color: var(--badam-red-text); }
+  .tile-text .sub { display: block; font-size: 15px; color: var(--ink-3); }
+  ol.calendar { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  ol.calendar li { background: var(--panel); border-radius: 10px; padding: 8px 10px; text-align: center; line-height: 1.3; }
+  ol.calendar .month { display: block; font-size: 14px; color: var(--ink-2); }
+  ol.calendar .sport { display: block; font-weight: 700; }
+  ol.calendar li.now { background: var(--sand); color: var(--on-sand); }
+  ol.calendar li.now .month { color: var(--on-sand); }
+  .source { font-size: 14px; color: var(--ink-3); margin: 14px 0 0; }
+  .chart-svg [data-tip] { cursor: default; }
+  .chart-svg [data-tip]:hover { opacity: .78; }
+  .tooltip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--paper);
+             font-size: 15px; line-height: 1.45; padding: 8px 12px; border-radius: 8px; max-width: min(320px, 90vw);
+             box-shadow: 0 4px 14px rgb(0 0 0 / .2); }
+  .tooltip strong { display: block; }
+  .tooltip .basis { display: block; font-size: 13px; opacity: .8; }
+  footer.site { border-top: 1px solid var(--grid); margin-top: 48px; padding: 20px 0 48px; font-size: 15px; color: var(--ink-3); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 480px) { ul.tiles li { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* "One idea per screen" on larger screens: every section starts on a new screen and the page gently snaps to a
+     section start when the reader stops close to it (proximity, not mandatory: long sections are never cut).
+     No snapping or smooth scrolling for readers who prefer reduced motion. */
+  @media (min-width: 900px) and (min-height: 640px) {
+    section.story { min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+                    padding-block: 56px; margin-top: 0; scroll-margin-top: 0; }
+  }
+  @media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+    section.story, header.masthead { scroll-snap-align: start; }
+  }
+  /* reading progress: dots on the right (desktop); the table of contents covers smaller screens */
+  nav.progress { display: none; }
+  @media (min-width: 1100px) {
+    nav.progress { display: block; position: fixed; right: max(24px, env(safe-area-inset-right, 0px)); top: 50%;
+                   transform: translateY(-50%); z-index: 5; }
+    nav.progress .count { display: block; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-3);
+                          margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+    nav.progress ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    nav.progress a { position: relative; display: block; width: 24px; height: 24px; border-radius: 50%; }
+    nav.progress a::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--grid);
+                             transition: background .2s, inset .2s; }
+    nav.progress a:hover::before { background: var(--ink-3); }
+    nav.progress a[aria-current="step"]::before { background: var(--badam-red); inset: 5px; }
+    nav.progress .label { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+                          background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600;
+                          padding: 4px 10px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+    nav.progress a:hover .label, nav.progress a:focus-visible .label { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="bar" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <p class="eyebrow">Dane miejskie · Badam</p>
+      <picture>
+        <source srcset="img/badam_logo_white.png" media="(prefers-color-scheme: dark)">
+        <img src="img/badam_logo_red.png" alt="Badam – Baza Danych Miasta Poznania" width="125" height="30">
+      </picture>
+    </div>
+    <h1>Sportowy rok Poznania</h1>
+    <p class="intro">Poznań ćwiczy cały rok – zmienia tylko dyscyplinę. Rowery od maja do września, baseny w wakacje, pływalnie od jesieni do wiosny, łyżwy zimą.</p>
+    <p class="byline">Opracowanie: <strong>Jan Rutkowski</strong> · <a href="https://github.com/Janoz94">GitHub</a> · <a href="https://www.linkedin.com/in/rutkowski-jan/">LinkedIn</a></p>
+    <p class="updated" id="updated"></p>
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Spis treści</h2><ol id="toc"></ol></nav>
+  </header>
+
+  <nav class="progress" aria-label="Postęp czytania"><span class="count" id="progress-count" aria-hidden="true"></span><ol id="progress"></ol></nav>
+  <main id="tresc"></main>
+
+  <footer class="site">
+    <p>Źródło danych: <a href="https://badam.poznan.pl">Badam – Baza Danych Miasta Poznania</a> (dane miesięczne POSiR, MOS i liczników rowerowych; dane roczne „Sport w Poznaniu”). Praca w wyzwaniu Klubu Języka Danych × Badam.</p>
+    <p>Opracowanie: Jan Rutkowski · <a href="https://github.com/Janoz94">GitHub</a> · <a href="https://www.linkedin.com/in/rutkowski-jan/">LinkedIn</a> · <a href="https://github.com/Janoz94/sportowy-rok-poznania">kod strony i materiałów</a></p>
+  </footer>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<script>
+  // Runtime enhancements of the static page (content works without them):
+  // 1) tooltip with the exact value when hovering a bar (keyboard and screen-reader users get the data tables)
+  const tooltip = document.getElementById("tooltip");
+  document.addEventListener("pointermove", (e) => {
+    const mark = e.target.closest?.("[data-tip]");
+    if (!mark) { tooltip.hidden = true; return; }
+    // one fact per line: first line = what (bold), a line in brackets = basis of the number (smaller)
+    const lines = mark.dataset.tip.split("\n");
+    tooltip.replaceChildren(...lines.map((line, i) => {
+      const el = document.createElement(i === 0 ? "strong" : "span");
+      el.textContent = line;
+      if (i > 0) el.className = line.startsWith("(") ? "basis" : "";
+      if (i > 0) el.style.display = "block";
+      return el;
+    }));
+    tooltip.hidden = false;
+    const pad = 14, w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+    tooltip.style.left = Math.min(e.clientX + pad, innerWidth - w - 8) + "px";
+    tooltip.style.top = (e.clientY - h - pad < 8 ? e.clientY + pad : e.clientY - h - pad) + "px";
+  });
+  document.addEventListener("pointerleave", () => { tooltip.hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") tooltip.hidden = true; });
+  // 2) sport calendar: highlight the reader's current month
+  const now = document.querySelector(`.calendar [data-month="${new Date().getMonth()}"]`);
+  if (now) {
+    now.classList.add("now");
+    now.setAttribute("aria-current", "date");
+    now.insertAdjacentHTML("beforeend", '<span class="sr-only"> (bieżący miesiąc)</span>');
+  }
+  // 3) reading progress: mark the section that crosses the middle of the screen
+  const dots = [...document.querySelectorAll("nav.progress a")];
+  const count = document.getElementById("progress-count");
+  const sections = dots.map((a) => document.getElementById(a.hash.slice(1)));
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const i = sections.indexOf(e.target);
+      dots.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current")));
+      count.textContent = `${i + 1}/${dots.length}`;
+    }
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  sections.forEach((s) => observer.observe(s));
+</script>
+
+<script type="module" data-build>
+// Page renderer (build time only): lays out the shared content (js/content.js) as an accessible article.
+import { buildContent, SOURCE_MONTHLY } from "./js/content.js";
+
+const D = await (await fetch("data/sport_year.json")).json();
+const { slides, monthly } = buildContent(D);
+const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+const text = (html) => html.replace(/<[^>]+>/g, "");
+
+function tableHtml(t) {
+  if (!t) return "";
+  return `<details><summary>Dane do wykresu (tabela)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="${esc(t.caption)}"><table><caption>${t.caption}</caption>
+    <thead><tr>${t.head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+    <tbody>${t.rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div></details>`;
+}
+
+function renderBlock(b, headingId) {
+  switch (b.type) {
+    case "photo": return `<img class="photo" src="img/photos/${b.file}" alt="" loading="lazy">`;   // decorative
+    case "kicker": return `<p class="kicker">${b.text}</p>`;
+    case "title": return `<h2 id="${headingId}">${b.text}</h2>`;
+    case "big": return `<p class="big">${b.html}</p>`;
+    case "lead": return `<p class="lead">${b.pageHtml ?? b.html}</p>`;
+    case "note": return `<p class="note">${b.html}</p>`;
+    case "pill": return `<p class="pill">${b.text}</p>`;
+    case "chart":
+      return `<figure class="chart"><div class="chart-svg">${b.svg(true)}</div><figcaption>${b.caption}</figcaption>${tableHtml(b.table)}</figure>`;
+    case "rows":
+      return b.items.map((r) => `<figure class="chart"><figcaption><strong>${r.title}</strong> – ${r.note}</figcaption><div class="chart-svg">${r.svg(true)}</div></figure>`).join("")
+        + tableHtml(b.table);
+    case "tiles":
+      return `<ul class="tiles">${b.items.map((t) => `<li><p class="tile-value">${t.value}</p><p class="tile-text">${t.who ? `<span class="who">${t.who}</span>` : ""}${t.text}<span class="sub">${t.sub}</span></p></li>`).join("")}</ul>`;
+    case "calendar":
+      // the current month is highlighted in the reader's browser (script below), not frozen at build time
+      return `<ol class="calendar">${b.items.map((c, i) => `<li data-month="${i}"><span class="month">${c.month}</span> <span class="sport">${c.text}</span></li>`).join("")}</ol>`;
+    default: throw new Error(`unknown block type: ${b.type}`);
+  }
+}
+
+const story = [slides[0], monthly, ...slides.slice(1)];   // the activity of the month right after the hook
+const sectionHtml = (s) => {
+  const hid = `${s.id}-tytul`;
+  return `<section class="story" id="${s.id}" aria-labelledby="${hid}">${s.blocks.map((b) => renderBlock(b, hid)).join("")}<p class="source">${s.source ?? SOURCE_MONTHLY}.</p></section>`;
+};
+
+const methodHtml = `<section class="story" id="dane-i-metoda" aria-labelledby="metoda-tytul">
+  <p class="kicker">Dane i metoda</p><h2 id="metoda-tytul">Skąd są te liczby</h2>
+  <ul>
+    <li>Dane miesięczne Badam (I 2022 – ${D.meta.last_month_name}): liczniki rowerowe, pływalnie, baseny letnie, lodowiska i korty POSiR oraz MOS; dane roczne z zestawienia „Sport w Poznaniu w 2025 r.”.</li>
+    <li>„Rytm roku” to udział każdego miesiąca w rocznym ruchu, ${D.meta.profile_period}. Rowery liczone na 31 licznikach działających przez cały okres.</li>
+    <li>Licznik rowerowy rejestruje przejazdy, nie osoby; bilety i frekwencja to wejścia, nie liczba różnych osób.</li>
+    <li>Porównania rok do roku tylko dla tych samych obiektów i liczników. Latem część krytych pływalni nie działa – w lipcu zwykle większość.</li>
+  </ul>
+  <p>Pełny opis: <a href="https://github.com/Janoz94/sportowy-rok-poznania/blob/main/docs/metodyka.md">metodyka</a>.</p>
+</section>`;
+
+document.getElementById("tresc").innerHTML = story.map(sectionHtml).join("") + methodHtml;
+const toc = [...story.map((s) => [s.id, text(s.blocks.find((b) => b.type === "title").text)]),
+             ["dane-i-metoda", "Dane i metoda"]];
+document.getElementById("toc").innerHTML = toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("");
+document.getElementById("progress").innerHTML = toc.map(([id, t], i) =>
+  `<li><a href="#${id}"><span class="label">${i + 1}. ${t}</span></a></li>`).join("");
+document.getElementById("progress-count").textContent = `1/${toc.length}`;
+document.getElementById("updated").textContent =
+  `Dane do: ${D.meta.last_month_name} · aktualizacja: ${D.meta.generated.split("-").reverse().join(".")}`;
+await document.fonts.ready;
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

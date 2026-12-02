@@ -1,0 +1,20 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.ruff_cache/
+
+# raw challenge pack (xlsx, source photos, visual identity book) – stays local; get it from the organisers
+2026-11*/
+
+# analysis code and intermediate data – kept locally for now; this version publishes the presentation only
+# (pipeline, independent check, exploration and notes will be published in a later version)
+analysis/
+# working storyboard and wording rules – internal, not published
+docs/scenariusz_karuzeli.md
+# Claude Code agent definitions (decide whether to publish)
+.claude/
+# editor settings (JetBrains)
+.idea/
